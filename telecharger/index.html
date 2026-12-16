@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Téléchargement de ShortMaker</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/favicon.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
+    font: 16px/1.6 "Segoe UI", Inter, system-ui, sans-serif; color: #e6eaf5;
+    background: radial-gradient(ellipse 90% 60% at 50% -10%, #1b2a5c 0%, #070a16 60%) #070a16; }
+  img { width: 72px; height: 72px; }
+  h1 { font-size: 26px; margin: 14px 0 6px; }
+  p { color: #9aa6c7; margin: 6px 0; }
+  a.btn { display: inline-block; margin-top: 18px; padding: 13px 26px; border-radius: 12px; color: #fff; font-weight: 650; text-decoration: none;
+    text-transform: uppercase; letter-spacing: .04em; background: linear-gradient(120deg, #22d3ee, #3b82f6 50%, #8b5cf6); }
+</style>
+</head>
+<body>
+<main>
+  <img src="../img/icone.png" alt="">
+  <h1 id="titre">Ton téléchargement va commencer…</h1>
+  <p id="texte">ShortMaker pour Windows 10 et 11 (64 bits).</p>
+  <a class="btn" id="lien" href="../#telecharger">Télécharger ShortMaker</a>
+  <p><a href="../" style="color:#9aa6c7">Retour au site</a></p>
+</main>
+<script src="../config.js"></script>
+<script>
+  // Adresse courte « tondomaine/telecharger » : lance le téléchargement de la dernière version publiée.
+  (function () {
+    var cfg = window.SHORTMAKER_SITE || {};
+    if (!cfg.depot) {
+      document.getElementById('titre').textContent = 'Bientôt disponible';
+      document.getElementById('texte').textContent = 'La première version publique de ShortMaker arrive très bientôt.';
+      return;
+    }
+    var url = 'https://github.com/' + cfg.depot + '/releases/latest/download/ShortMaker-Setup.exe';
+    document.getElementById('lien').href = url;
+    document.getElementById('texte').textContent = 'Si rien ne se passe, clique sur le bouton ci-dessous.';
+    setTimeout(function () { window.location.href = url; }, 600);
+  })();
+</script>
+</body>
+</html>
