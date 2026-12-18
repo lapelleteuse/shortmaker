@@ -549,3 +549,20 @@ input[type="range"] { width: 100%; accent-color: var(--bleu); }
 .menu-dl-plus { display: block; margin-top: 4px; padding: 10px 12px 6px; border-top: 1px solid var(--ligne2); font-size: 13px; color: var(--pale); text-decoration: none; }
 .menu-dl-plus:hover, .menu-dl-plus:focus-visible { color: var(--texte); outline: none; }
 @media (prefers-reduced-motion: reduce) { .menu-dl { animation: none; } }
+
+/* Bulles « Essaie ! » sur les démonstrations interactives */
+[data-astuce] { position: relative; }
+.astuce { position: absolute; z-index: 30; left: 50%; top: 14px; display: inline-flex; align-items: center; gap: 9px; width: max-content; max-width: min(340px, calc(100vw - 40px)); padding: 9px 12px 9px 11px;
+  border-radius: 14px; background: rgba(10, 14, 32, .94); border: 1px solid rgba(103, 232, 249, .55); color: var(--texte); font: 600 13.5px/1.35 var(--corps);
+  box-shadow: 0 14px 40px -10px rgba(0, 0, 0, .7), 0 0 0 4px rgba(34, 211, 238, .08); pointer-events: auto; cursor: default;
+  opacity: 0; transform: translate(-50%, -6px) scale(.96); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.astuce.on { opacity: 1; transform: translate(-50%, 0) scale(1); animation: astuceFlotte 2.4s ease-in-out .4s infinite; }
+.astuce.dessus { top: auto; bottom: calc(100% + 12px); }
+.astuce.dessus::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; transform: translateX(-50%) rotate(45deg); background: rgba(10, 14, 32, .94); border-right: 1px solid rgba(103, 232, 249, .55); border-bottom: 1px solid rgba(103, 232, 249, .55); }
+.astuce svg { width: 18px; height: 18px; flex: none; color: #67e8f9; animation: astuceMain 1.6s ease-in-out infinite; }
+.astuce span { white-space: normal; }
+.astuce button { flex: none; display: grid; place-items: center; padding: 0; width: 22px; height: 22px; margin-left: 2px; border: 0; border-radius: 7px; background: rgba(255, 255, 255, .08); color: var(--doux); font-size: 14px; line-height: 1; cursor: pointer; }
+.astuce button:hover { background: rgba(255, 255, 255, .16); color: var(--texte); }
+@keyframes astuceFlotte { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -4px); } }
+@keyframes astuceMain { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, 2px) scale(.92); } }
+@media (prefers-reduced-motion: reduce) { .astuce, .astuce.on, .astuce svg { animation: none; transition: opacity .2s; } }

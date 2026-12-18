@@ -17,13 +17,13 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=15">
+<link rel="stylesheet" href="css/site.css?v=18">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ShortMaker", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "MultimediaApplication", "url": "https://shortmaker.de/", "image": "https://shortmaker.de/img/og.jpg", "description": "ShortMaker transforme tes vidéos 16:9 en Shorts verticaux 9:16 pour TikTok, Reels et YouTube Shorts : IA qui comprend la conversation, cadrage sur la personne qui parle, sous-titres animés. Gratuit, 100 % sur ton ordinateur.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
-<script src="config.js?v=15" defer></script>
-<script src="js/commun.js?v=15" defer></script>
-<script src="js/scene.js?v=15" defer></script>
-<script src="js/demos.js?v=15" defer></script>
-<script src="js/accueil.js?v=15" defer></script>
+<script src="config.js?v=18" defer></script>
+<script src="js/commun.js?v=18" defer></script>
+<script src="js/scene.js?v=18" defer></script>
+<script src="js/demos.js?v=18" defer></script>
+<script src="js/accueil.js?v=18" defer></script>
 </head>
 <body class="accueil">
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -126,7 +126,7 @@
       </div>
       <div class="vitrine" data-revele="z">
         <div class="choix-ligne"><label id="l-duree">Durée</label>
-          <div class="choix" role="group" aria-labelledby="l-duree" id="choix-duree">
+          <div class="choix" role="group" aria-labelledby="l-duree" id="choix-duree" data-astuce="Essaie : choisis une durée, les Shorts changent" data-astuce-pos="dessus">
             <button type="button" data-d="court" aria-pressed="true">Court · 15-30 s</button><button type="button" data-d="moyen" aria-pressed="false">Moyen · 30-60 s</button><button type="button" data-d="long" aria-pressed="false">Long · 60-90 s</button>
           </div>
         </div>
@@ -150,7 +150,7 @@
       <span class="num">03 — LE CADRAGE INTELLIGENT</span>
       <h2 id="t-cadrer" class="mots">La caméra suit <span class="degrade">la personne qui parle.</span></h2>
       <p class="chapo" data-revele>Visages suivis, voix reconnues et associées aux visages : le cadre vertical passe d'une personne à l'autre au bon moment. Quand on se répond du tac au tac, l'écran partagé montre les deux.</p>
-      <div class="choix" role="group" aria-label="Mouvement de caméra" id="choix-cam" data-revele style="--d:.1s">
+      <div class="choix" role="group" aria-label="Mouvement de caméra" id="choix-cam" data-revele style="--d:.1s" data-astuce="Essaie : clique sur Souple ou Suivi|Essaie : touche Souple ou Suivi" data-astuce-pos="dessus">
         <button type="button" data-m="Fixe" aria-pressed="true">Fixe</button><button type="button" data-m="Souple" aria-pressed="false">Souple</button><button type="button" data-m="Suivi" aria-pressed="false">Suivi</button><button type="button" data-m="Partage" aria-pressed="false">Écran partagé</button>
       </div>
       <p class="petit" id="cam-aide" style="margin-top:12px">Fixe : le plan ne bouge pas tant que la personne reste dans sa zone, comme un vrai cadreur.</p>
@@ -183,7 +183,7 @@
       <p class="vitrine-titre"><i></i>Essaie les réglages</p>
       <div class="studio-st">
         <div class="tel-st"><canvas id="st-canvas" width="250" height="444"></canvas></div>
-        <div class="reglages">
+        <div class="reglages" data-astuce="Essaie : change la couleur ou la police|Essaie : touche une couleur ou une police" data-astuce-pos="dessus">
           <div class="reglage"><span class="lib" id="l-coul">Couleur du mot actif</span><div class="pastilles" role="group" aria-labelledby="l-coul" id="st-couleurs"></div></div>
           <div class="reglage"><label for="st-police">Police</label>
             <div class="choix" role="group" id="st-police"><button type="button" data-p="grasse" aria-pressed="true">Grasse</button><button type="button" data-p="ronde" aria-pressed="false">Ronde</button><button type="button" data-p="serif" aria-pressed="false">Élégante</button></div></div>
@@ -206,7 +206,7 @@
     </div>
     <div class="duo editeur-duo">
       <div class="editeur-3d" data-revele="z">
-        <div class="editeur-cadre" id="ed-cadre">
+        <div class="editeur-cadre" id="ed-cadre" data-astuce="Clique sur les points pour découvrir l'éditeur|Touche les points pour découvrir l'éditeur">
           <img src="img/editeur.jpg" alt="L'éditeur de ShortMaker : aperçu vertical, réglages des sous-titres, liste des textes et timeline" width="1600" height="900" loading="lazy" decoding="async">
           <div id="ed-reperes"></div>
         </div>
@@ -228,7 +228,7 @@
       <p class="chapo" data-revele>Glisse la poignée : à gauche la vidéo d'origine en 16:9, à droite les Shorts verticaux que ShortMaker en tire.</p>
     </div>
     <div class="onglets-ex"><div class="choix" role="group" aria-label="Exemple" id="ex-choix"><button type="button" data-e="duo" aria-pressed="true">Conversation à deux</button><button type="button" data-e="solo" aria-pressed="false">Face caméra</button><button type="button" data-e="split" aria-pressed="false">Écran partagé</button></div></div>
-    <div class="comparateur" id="comparateur" data-revele="z">
+    <div class="comparateur" id="comparateur" data-revele="z" data-astuce="Glisse la poignée pour comparer">
       <canvas id="cmp-avant" width="960" height="540"></canvas>
       <div class="apres" id="cmp-apres"><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas></div>
       <span class="etiq-av">Avant · 16:9</span><span class="etiq-ap">Après · 9:16</span>

@@ -160,6 +160,58 @@
     if (rel && rel.tag_name) el.textContent = (el.dataset.version || '') + String(rel.tag_name).replace(/^v/, '');
   }).catch(() => {}));
 
+  // Bulles « Essaie ! » : quand une démonstration interactive est à l'écran, une petite bulle invite à la tester.
+  // Texte « souris|tactile ». Elle se cache quand on fait défiler plus loin et revient quand on repasse dessus,
+  // tant que la personne n'a pas essayé la démo (ou fermé la bulle avec la croix). Mémorisé pour la visite.
+  (() => {
+    const hotes = $$('[data-astuce]'); if (!hotes.length || !('IntersectionObserver' in window)) return;
+    const souris = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const MAIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0"/><path d="M14 10V4a2 2 0 0 0-4 0v2"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';
+    const cle = (h, i) => 'astuce:' + location.pathname + ':' + (h.id || i);
+    const deja = (k) => { try { return sessionStorage.getItem(k) === '1'; } catch (e) { return false; } };
+    const noter = (k) => { try { sessionStorage.setItem(k, '1'); } catch (e) {} };
+    hotes.forEach((h, i) => {
+      const k = cle(h, i); if (deja(k)) return;
+      const [txtSouris, txtTactile] = h.dataset.astuce.split('|');
+      let bulle = null, attente = 0, fini = false;
+      const creer = () => {
+        bulle = document.createElement('div');
+        bulle.className = 'astuce' + (h.dataset.astucePos === 'dessus' ? ' dessus' : '');
+        bulle.setAttribute('role', 'note');
+        bulle.innerHTML = MAIN + '<span></span><button type="button" aria-label="Fermer l\'astuce">×</button>';
+        bulle.querySelector('span').textContent = souris ? txtSouris : (txtTactile || txtSouris);
+        bulle.querySelector('button').addEventListener('click', (e) => { e.stopPropagation(); fermer(); });
+        bulle.addEventListener('pointerdown', (e) => e.stopPropagation());
+        h.appendChild(bulle);
+      };
+      const montrer = () => { if (fini) return; if (!bulle) creer(); requestAnimationFrame(() => requestAnimationFrame(() => bulle && !fini && bulle.classList.add('on'))); };
+      const cacher = () => { clearTimeout(attente); if (bulle) bulle.classList.remove('on'); };
+      const fermer = () => {                                               // la personne a essayé (ou fermé) : c'est fini pour cette démo
+        if (fini) return; fini = true; noter(k); cacher(); obs.disconnect();
+        if (bulle) { const b = bulle; bulle = null; setTimeout(() => b.remove(), 400); }
+      };
+      ['pointerdown', 'keydown', 'input', 'wheel'].forEach((ev) => h.addEventListener(ev, (e) => { if (!bulle || !bulle.contains(e.target)) fermer(); }, { passive: true }));
+      const obs = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting && (e.intersectionRatio >= .5 || e.intersectionRect.height >= innerHeight * .5)) { clearTimeout(attente); attente = setTimeout(montrer, 500); }
+        else cacher();
+      }), { threshold: [0, .5, .8] });
+      obs.observe(h);
+    });
+  })();
+
+  // Le logo ShortMaker ramène toujours tout en haut de l'accueil (sur l'accueil même : remontée en douceur, sans recharger)
+  const surAccueil = /(^|\/)(index\.html)?$/.test(location.pathname);
+  $$('a.marque').forEach((a) => a.addEventListener('click', (e) => {
+    if (!surAccueil || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: doux ? 'smooth' : 'auto' });
+    const nav = document.querySelector('.nav.ouverte, #nav.ouvert'); if (nav) document.querySelector('#burger')?.click();
+  }));
+  // en arrivant sur l'accueil par le logo d'une autre page, on part bien du haut (pas de position de défilement restaurée)
+  if (surAccueil && !location.hash && 'scrollRestoration' in history && document.referrer && new URL(document.referrer, location.href).origin === location.origin) history.scrollRestoration = 'manual';
+
   // année du pied de page
   $$('[data-annee]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
