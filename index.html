@@ -2,164 +2,288 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShortMaker — transforme tes longues vidéos en Shorts, sur ton ordinateur</title>
-<meta name="claude:search" content="Site officiel de téléchargement de ShortMaker, logiciel de bureau qui transforme de longues vidéos en Shorts verticaux. Page vitrine sombre bleu nuit avec captures de l’application, fonctionnalités, section téléchargement Windows et macOS, configuration requise, installation et notes de version.">
-<meta name="description" content="ShortMaker repère les meilleurs moments de tes vidéos, coupe les silences, cadre la personne qui parle et ajoute des sous-titres animés. Gratuit, 100 % local, pour Windows.">
-<meta property="og:title" content="ShortMaker">
-<meta property="og:description" content="Ta longue vidéo devient plusieurs Shorts prêts à poster. Gratuit, 100 % sur ton ordinateur.">
-<meta property="og:image" content="captures/accueil.jpg">
-<meta name="theme-color" content="#070a16">
-<link rel="icon" href="img/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShortMaker — transforme tes longues vidéos en Shorts, automatiquement</title>
+<meta name="claude:search" content="Site officiel de ShortMaker, logiciel gratuit qui transforme des vidéos 16:9 en Shorts verticaux 9:16. Page sombre et animée : au défilement, une conversation filmée se transforme en trois Shorts sous-titrés ; démonstrations interactives du cadrage, des sous-titres, de l'éditeur et comparateur avant / après.">
+<meta name="description" content="ShortMaker transforme tes vidéos 16:9 en Shorts verticaux 9:16 pour TikTok, Reels et YouTube Shorts : IA qui comprend la conversation, cadrage sur la personne qui parle, sous-titres animés. Gratuit, 100 % sur ton ordinateur.">
+<link rel="canonical" href="https://shortmaker.de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShortMaker">
+<meta property="og:title" content="ShortMaker — transforme tes longues vidéos en Shorts, automatiquement">
+<meta property="og:description" content="ShortMaker transforme tes vidéos 16:9 en Shorts verticaux 9:16 pour TikTok, Reels et YouTube Shorts : IA qui comprend la conversation, cadrage sur la personne qui parle, sous-titres animés. Gratuit, 100 % sur ton ordinateur.">
+<meta property="og:url" content="https://shortmaker.de/">
+<meta property="og:image" content="https://shortmaker.de/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/site.css?v=15">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ShortMaker", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "MultimediaApplication", "url": "https://shortmaker.de/", "image": "https://shortmaker.de/img/og.jpg", "description": "ShortMaker transforme tes vidéos 16:9 en Shorts verticaux 9:16 pour TikTok, Reels et YouTube Shorts : IA qui comprend la conversation, cadrage sur la personne qui parle, sous-titres animés. Gratuit, 100 % sur ton ordinateur.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<script src="config.js?v=15" defer></script>
+<script src="js/commun.js?v=15" defer></script>
+<script src="js/scene.js?v=15" defer></script>
+<script src="js/demos.js?v=15" defer></script>
+<script src="js/accueil.js?v=15" defer></script>
 </head>
-<body>
+<body class="accueil">
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="entete">
-  <a class="marque" href="#accueil"><img src="img/icone.png" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
-  <nav class="nav" id="nav">
-    <a href="#fonctions">Fonctionnalités</a>
-    <a href="#captures">Captures</a>
-    <a href="#local">100 % local</a>
-    <a href="#telecharger">Télécharger</a>
-    <a href="#aide">Aide</a>
-  </nav>
-  <a class="btn btn-petit" id="entete-dl" href="#telecharger">Télécharger</a>
-  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="marque" href="index.html" aria-label="ShortMaker, accueil"><img src="img/shortmaker-symbole.svg" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a><a href="fonctionnalites.html">Fonctionnalités</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="demonstrations.html">Démonstrations</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a class="nav-mobile" href="telechargement.html">Téléchargement</a></nav>
+  <a class="btn btn-petit" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 </header>
-
-<main>
-  <section class="hero" id="accueil">
-    <div class="hero-texte">
-      <p class="sur-titre">Montage automatique, sur ton ordinateur</p>
-      <h1>Ta longue vidéo devient plusieurs <span class="degrade">Shorts prêts à poster</span></h1>
-      <p class="intro">ShortMaker repère les meilleurs moments, coupe les silences, cadre la personne qui parle et ajoute des sous-titres animés. Tu choisis les vidéos que tu préfères, tu les retouches dans l’éditeur, tu les exportes.</p>
-      <div class="hero-actions">
-        <a class="btn btn-grand btn-dl" id="hero-dl" href="#telecharger">Télécharger ShortMaker</a>
-        <a class="btn btn-fantome" href="#captures">Voir l’application</a>
+<main id="contenu">
+<!-- ================= HÉROS : une vidéo 16:9 devient plusieurs Shorts (piloté par le défilement) ================= -->
+<section class="hero" id="hero" aria-labelledby="hero-titre">
+  <div class="hero-scene" id="hero-scene">
+    <div class="hero-texte" id="hero-texte">
+      <span class="etiquette">Montage automatique · 100 % sur ton ordinateur</span>
+      <h1 id="hero-titre" class="mots">Une vidéo. <span class="degrade">Plusieurs Shorts.</span></h1>
+      <p class="chapo">ShortMaker regarde ta longue vidéo en entier, comprend la conversation, garde les meilleurs passages et les recadre en vertical, sous-titres compris.</p>
+      <div class="actions">
+        <a class="btn btn-grand" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger gratuitement</a>
+        <a class="btn btn-grand btn-fantome" href="#comprendre"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Voir comment</a>
       </div>
-      <p class="hero-info" id="hero-info">Pour Windows 10 et 11 · gratuit · sans compte</p>
+      <p class="hero-info">Windows 10 et 11 · gratuit · sans compte · <span data-version="version "></span></p>
     </div>
-    <figure class="hero-capture">
-      <img src="captures/accueil.jpg" alt="Écran d’accueil de l’application ShortMaker" width="1440" height="873">
-    </figure>
-  </section>
 
-  <section class="bande">
-    <div><b>100 %</b><span>sur ton ordinateur</span></div>
-    <div><b>0 €</b><span>pas d’abonnement</span></div>
-    <div><b>16:9 → 9:16</b><span>recadrage intelligent</span></div>
-    <div><b>Éditeur</b><span>timeline intégrée</span></div>
-  </section>
-
-  <section class="section" id="fonctions">
-    <h2>Le travail de montage, fait à ta place</h2>
-    <p class="chapo">Tout ce qu’il faut pour passer d’une vidéo YouTube, d’un live ou d’un podcast à des Shorts verticaux.</p>
-    <div class="grille">
-      <article class="carte"><span class="ic">✂️</span><h3>Silences et hésitations coupés</h3><p>Les blancs, les « euh » et les répétitions disparaissent, le rythme reste naturel.</p></article>
-      <article class="carte"><span class="ic">🎯</span><h3>Les meilleurs moments, dans l’ordre</h3><p>L’analyse comprend la vidéo de bout en bout et propose plusieurs passages, dans l’ordre où ils arrivent.</p></article>
-      <article class="carte"><span class="ic">🎥</span><h3>Cadrage sur la personne qui parle</h3><p>Suivi des visages, recadrage vertical, écran partagé quand deux personnes parlent en même temps.</p></article>
-      <article class="carte"><span class="ic">💬</span><h3>Sous-titres animés</h3><p>Mot par mot, mots forts en couleur, police, taille et position réglables.</p></article>
-      <article class="carte"><span class="ic">🔊</span><h3>Sons et transitions</h3><p>Bruitages, transitions et effets posés automatiquement, avec ta propre bibliothèque si tu veux.</p></article>
-      <article class="carte"><span class="ic">🎛️</span><h3>Éditeur et timeline</h3><p>Retouche chaque Short : coupes, textes, sons, cadrage, aperçu en direct, puis export.</p></article>
-      <article class="carte"><span class="ic">🔗</span><h3>Import d’un lien YouTube</h3><p>Colle le lien d’une vidéo dont tu as les droits : ShortMaker la télécharge pour toi.</p></article>
-      <article class="carte"><span class="ic">🎨</span><h3>Thèmes visuels</h3><p>Plusieurs thèmes pour l’interface, logo compris, gardés d’une ouverture à l’autre.</p></article>
+    <div class="scene3d" id="scene3d" aria-hidden="true">
+      <div class="ecran" id="ecran">
+        <div class="ecran-barre"><i></i><i></i><i></i><span id="ecran-tc">VIDÉO SOURCE · 16:9</span></div>
+        <canvas id="hero-canvas" width="960" height="540"></canvas>
+        <div class="calque" id="hero-calque">
+          <div class="boite-visage" id="bv-a"><b>Personne 1</b></div>
+          <div class="boite-visage" id="bv-b"><b>Personne 2</b></div>
+          <div class="onde" id="hero-onde"><canvas width="900" height="80"></canvas></div>
+          <div class="cadre916" id="cf-0"></div><div class="cadre916" id="cf-1"></div><div class="cadre916" id="cf-2"></div>
+        </div>
+      </div>
     </div>
-  </section>
+    <div class="telephone" id="tel-0" aria-hidden="true"><span class="encoche"></span><canvas width="270" height="480"></canvas><span class="plateforme">TikTok</span></div>
+    <div class="telephone" id="tel-1" aria-hidden="true"><span class="encoche"></span><canvas width="270" height="480"></canvas><span class="plateforme">YouTube Shorts</span></div>
+    <div class="telephone" id="tel-2" aria-hidden="true"><span class="encoche"></span><canvas width="270" height="480"></canvas><span class="plateforme">Instagram Reels</span></div>
 
-  <section class="section" id="captures">
-    <h2>L’application</h2>
-    <p class="chapo">Captures réelles de ShortMaker 3.</p>
-    <div class="galerie" id="galerie">
-      <figure><img src="captures/accueil.jpg" alt="Accueil de ShortMaker" loading="lazy"><figcaption>L’accueil : nouvelle vidéo ou bibliothèque</figcaption></figure>
-      <figure><img src="captures/import.jpg" alt="Import d’une vidéo" loading="lazy"><figcaption>Import d’une vidéo depuis ton disque, sans copie</figcaption></figure>
-      <figure><img src="captures/creation.jpg" alt="Création des Shorts" loading="lazy"><figcaption>Analyse et création, avec le temps restant</figcaption></figure>
-      <figure><img src="captures/resultats.jpg" alt="Shorts créés" loading="lazy"><figcaption>Tes Shorts, prêts à regarder et à exporter</figcaption></figure>
-      <figure><img src="captures/editeur.jpg" alt="Éditeur et timeline" loading="lazy"><figcaption>L’éditeur et sa timeline</figcaption></figure>
+    <div class="legende-etape" id="legende" aria-hidden="true"><span>1 · Comprendre</span><span>2 · Cadrer</span><span>3 · Créer</span></div>
+    <div class="hero-fin" id="hero-fin">
+      <h2>16:9 → 9:16, <span class="degrade">prêts à poster.</span></h2>
+      <a class="btn btn-grand" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger ShortMaker</a>
     </div>
-  </section>
+    <div class="indice-defile" id="indice"><i></i>Fais défiler</div>
+  </div>
+  <p class="sr">Animation : une vidéo horizontale de deux personnes qui discutent est analysée (visages, voix, moments forts), puis recadrée en trois vidéos verticales avec sous-titres.</p>
+</section>
 
-  <section class="section local" id="local">
-    <div>
-      <h2>Tes vidéos restent chez toi</h2>
-      <p>Tout le traitement se fait sur ton ordinateur, intelligence artificielle comprise. Rien n’est envoyé sur internet et il n’y a pas de compte à créer. Internet ne sert qu’au premier lancement (installation des composants d’analyse), aux mises à jour et à l’import d’un lien YouTube.</p>
-      <ul class="coches">
-        <li>Aucune vidéo envoyée sur un serveur</li>
-        <li>Fonctionne ensuite sans connexion</li>
-        <li>Utilise ta carte graphique NVIDIA quand elle est là (encodage NVENC)</li>
-        <li>Mises à jour automatiques, tes projets sont conservés</li>
+<div class="defilant" aria-hidden="true"><div>
+  <span>Silences coupés</span><span>Hésitations retirées</span><span>Suivi des visages</span><span>Qui parle ?</span><span>Écran partagé</span><span>Sous-titres mot par mot</span><span>Mots importants en couleur</span><span>Sons et transitions</span><span>Timeline complète</span><span>IA gratuite sur ton PC</span>
+  <span>Silences coupés</span><span>Hésitations retirées</span><span>Suivi des visages</span><span>Qui parle ?</span><span>Écran partagé</span><span>Sous-titres mot par mot</span><span>Mots importants en couleur</span><span>Sons et transitions</span><span>Timeline complète</span><span>IA gratuite sur ton PC</span>
+</div></div>
+
+<!-- ================= 1. COMPRENDRE ================= -->
+<section class="chapitre chapitre-epingle" id="comprendre" data-epingle aria-labelledby="t-comprendre">
+  <div class="collant">
+    <div class="duo">
+      <div class="duo-texte">
+        <span class="num">01 — L'INTELLIGENCE ARTIFICIELLE</span>
+        <h2 id="t-comprendre" class="mots">Elle écoute <span class="degrade">toute</span> la conversation.</h2>
+        <p class="chapo" data-revele>ShortMaker transcrit chaque mot, reconnaît qui parle, repère les changements de sujet et note les passages qui tiennent debout tout seuls : une accroche, un développement, une fin.</p>
+        <ul class="points" data-revele style="--d:.1s">
+          <li><span><b>Transcription mot par mot</b>, calée sur la voix.</span></li>
+          <li><span><b>Silences et hésitations</b> repérés pour être coupés.</span></li>
+          <li><span><b>Sujets et moments forts</b> : le début et la fin de chaque idée.</span></li>
+          <li><span><b>IA gratuite</b> qui tourne sur ton ordinateur, sans abonnement.</span></li>
+        </ul>
+      </div>
+      <div class="vitrine" data-revele="z">
+        <p class="vitrine-titre"><i></i>Analyse en cours</p>
+        <div class="transcription" id="transcription"><ol id="lignes"></ol></div>
+        <div class="sujets" id="sujets"><span>L'accroche</span><span>Pourquoi ça compte</span><span>Garder le meilleur</span></div>
+        <div class="jauge">
+          <div><b id="j-rep">0</b><small>répliques comprises</small></div>
+          <div><b id="j-sil">0</b><small>silences repérés</small></div>
+          <div><b id="j-fort">0</b><small>moments forts</small></div>
+        </div>
+        <p class="note-demo">Démonstration animée sur une conversation d'exemple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. CRÉER ================= -->
+<section class="chapitre chapitre-epingle" id="creer" data-epingle aria-labelledby="t-creer">
+  <div class="collant">
+    <div class="duo inverse">
+      <div class="duo-texte">
+        <span class="num">02 — LA CRÉATION AUTOMATIQUE</span>
+        <h2 id="t-creer" class="mots">Les meilleurs passages, <span class="degrade">dans l'ordre.</span></h2>
+        <p class="chapo" data-revele>Choisis la durée et le nombre de vidéos. ShortMaker prend les passages les plus forts, dans l'ordre de ta vidéo, sans jamais couper au milieu d'un mot ni d'une phrase.</p>
+        <ul class="points" data-revele style="--d:.1s">
+          <li><span><b>Court, moyen, long</b> ou ta durée exacte, de 5 secondes à 5 minutes.</span></li>
+          <li><span><b>De 1 à 10 Shorts</b> par vidéo, chacun vérifié avant d'être annoncé prêt.</span></li>
+          <li><span><b>Jamais deux fois le même passage</b>, jamais deux Shorts qui racontent la même chose.</span></li>
+        </ul>
+      </div>
+      <div class="vitrine" data-revele="z">
+        <div class="choix-ligne"><label id="l-duree">Durée</label>
+          <div class="choix" role="group" aria-labelledby="l-duree" id="choix-duree">
+            <button type="button" data-d="court" aria-pressed="true">Court · 15-30 s</button><button type="button" data-d="moyen" aria-pressed="false">Moyen · 30-60 s</button><button type="button" data-d="long" aria-pressed="false">Long · 60-90 s</button>
+          </div>
+        </div>
+        <div class="frise" id="frise"><canvas width="900" height="64"></canvas></div>
+        <div class="frise-legende"><span>0:00</span><span>ta vidéo source · 24:00</span><span>24:00</span></div>
+        <div class="shorts" id="shorts">
+          <div class="short"><canvas width="216" height="384"></canvas><span class="badge">Short 1</span><span class="duree">0:24</span></div>
+          <div class="short"><canvas width="216" height="384"></canvas><span class="badge">Short 2</span><span class="duree">0:19</span></div>
+          <div class="short"><canvas width="216" height="384"></canvas><span class="badge">Short 3</span><span class="duree">0:27</span></div>
+        </div>
+        <p class="note-demo">Illustration : les passages bougent selon la durée choisie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. CADRER ================= -->
+<section class="section chapitre" id="cadrer" aria-labelledby="t-cadrer">
+  <div class="duo">
+    <div class="duo-texte">
+      <span class="num">03 — LE CADRAGE INTELLIGENT</span>
+      <h2 id="t-cadrer" class="mots">La caméra suit <span class="degrade">la personne qui parle.</span></h2>
+      <p class="chapo" data-revele>Visages suivis, voix reconnues et associées aux visages : le cadre vertical passe d'une personne à l'autre au bon moment. Quand on se répond du tac au tac, l'écran partagé montre les deux.</p>
+      <div class="choix" role="group" aria-label="Mouvement de caméra" id="choix-cam" data-revele style="--d:.1s">
+        <button type="button" data-m="Fixe" aria-pressed="true">Fixe</button><button type="button" data-m="Souple" aria-pressed="false">Souple</button><button type="button" data-m="Suivi" aria-pressed="false">Suivi</button><button type="button" data-m="Partage" aria-pressed="false">Écran partagé</button>
+      </div>
+      <p class="petit" id="cam-aide" style="margin-top:12px">Fixe : le plan ne bouge pas tant que la personne reste dans sa zone, comme un vrai cadreur.</p>
+    </div>
+    <div class="vitrine" data-revele="z">
+      <p class="vitrine-titre"><i></i>Cadrage en direct</p>
+      <div class="cadrage-rendu">
+        <div class="cadrage" id="cadrage"><canvas width="640" height="360"></canvas><div class="fenetre" id="fenetre"></div></div>
+        <div class="mini-tel"><canvas id="cadrage-rendu" width="200" height="356"></canvas></div>
+      </div>
+      <p class="note-demo">Clique sur les modes pour voir la différence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. SOUS-TITRES ================= -->
+<section class="section chapitre" id="sous-titres" aria-labelledby="t-st">
+  <div class="duo inverse">
+    <div class="duo-texte">
+      <span class="num">04 — LES SOUS-TITRES</span>
+      <h2 id="t-st" class="mots">Chaque mot <span class="degrade">au bon moment.</span></h2>
+      <p class="chapo" data-revele>Les sous-titres sont générés automatiquement et calés mot par mot sur la voix. Le mot prononcé s'allume, les mots importants passent en jaune. Police, taille, couleur et position se règlent en un geste.</p>
+      <ul class="points" data-revele style="--d:.1s">
+        <li><span><b>2 à 4 mots</b> à l'écran, lisibles d'un coup d'œil.</span></li>
+        <li><span><b>Tes mots-clés</b> mis en valeur automatiquement.</span></li>
+        <li><span><b>Fichier .srt</b> livré avec chaque Short.</span></li>
       </ul>
     </div>
-  </section>
-
-  <section class="section" id="telecharger">
-    <h2>Télécharger ShortMaker</h2>
-    <p class="chapo" id="dl-chapo">Gratuit. Choisis la version de ton ordinateur.</p>
-    <div class="dl-grille">
-      <article class="dl-carte" id="dl-win">
-        <div class="dl-tete"><span class="os">⊞</span><div><h3>Windows</h3><p>Windows 10 et 11 · 64 bits</p></div></div>
-        <a class="btn btn-grand btn-bloc btn-dl" id="lien-win" aria-disabled="true">Chargement…</a>
-        <p class="dl-meta" id="meta-win">&nbsp;</p>
-      </article>
-      <article class="dl-carte" id="dl-mac">
-        <div class="dl-tete"><span class="os">⌘</span><div><h3>macOS</h3><p>Apple Silicon et Intel</p></div></div>
-        <a class="btn btn-grand btn-bloc" id="lien-mac" aria-disabled="true">Chargement…</a>
-        <p class="dl-meta" id="meta-mac">&nbsp;</p>
-      </article>
+    <div class="vitrine" data-revele="z">
+      <p class="vitrine-titre"><i></i>Essaie les réglages</p>
+      <div class="studio-st">
+        <div class="tel-st"><canvas id="st-canvas" width="250" height="444"></canvas></div>
+        <div class="reglages">
+          <div class="reglage"><span class="lib" id="l-coul">Couleur du mot actif</span><div class="pastilles" role="group" aria-labelledby="l-coul" id="st-couleurs"></div></div>
+          <div class="reglage"><label for="st-police">Police</label>
+            <div class="choix" role="group" id="st-police"><button type="button" data-p="grasse" aria-pressed="true">Grasse</button><button type="button" data-p="ronde" aria-pressed="false">Ronde</button><button type="button" data-p="serif" aria-pressed="false">Élégante</button></div></div>
+          <div class="reglage"><label for="st-pos">Hauteur</label><input type="range" id="st-pos" min="40" max="88" value="76"></div>
+          <div class="reglage"><label for="st-mots">Mots à la fois</label><input type="range" id="st-mots" min="2" max="4" value="3"></div>
+          <label class="interrupteur"><input type="checkbox" id="st-forts" checked> Mots importants en jaune</label>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <div class="infos">
-      <article class="bloc">
-        <h3>Configuration minimale</h3>
-        <ul>
-          <li>Windows 10 ou 11 (64 bits)</li>
-          <li>Processeur 4 cœurs, 8 Go de mémoire (16 Go conseillés)</li>
-          <li>6 Go libres pour l’application et ses composants (+ 8 Go pour les composants avancés facultatifs)</li>
-          <li>Carte graphique NVIDIA conseillée (analyse et export beaucoup plus rapides) — fonctionne aussi sans</li>
-          <li>Connexion internet au premier lancement</li>
-        </ul>
-      </article>
-      <article class="bloc">
-        <h3>Installation</h3>
-        <ol>
-          <li>Télécharge l’installateur et ouvre-le.</li>
-          <li>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i> (tant que l’application n’est pas signée).</li>
-          <li>Suis l’assistant : un raccourci est créé sur le Bureau et dans le menu Démarrer.</li>
-          <li>Au premier lancement, ShortMaker installe ses composants d’analyse (environ 2 Go, une seule fois).</li>
-        </ol>
-      </article>
-      <article class="bloc" id="bloc-verif">
-        <h3>Vérifier le fichier (SHA-256)</h3>
-        <p class="petit-texte">Pour être sûr que le fichier téléchargé est bien l’installateur officiel, compare son empreinte avec celle-ci :</p>
-        <code class="empreinte" id="sha-win">Disponible avec la première version publiée.</code>
-        <p class="petit-texte">Dans PowerShell, dans le dossier Téléchargements :</p>
-        <code class="commande">Get-FileHash .\ShortMaker-Setup.exe</code>
-        <p class="petit-texte" id="sha-liste"></p>
-      </article>
-      <article class="bloc" id="bloc-notes">
-        <h3>Notes de version <span id="notes-version"></span></h3>
-        <div id="notes">Les notes de la dernière version s’affichent ici.</div>
-      </article>
+<!-- ================= 5. ÉDITEUR ================= -->
+<section class="section chapitre" id="editeur" aria-labelledby="t-ed">
+  <div class="conteneur">
+    <div class="section-titre centre">
+      <span class="num">05 — L'ÉDITEUR VIDÉO</span>
+      <h2 id="t-ed" class="mots">Tout reste <span class="degrade">entre tes mains.</span></h2>
+      <p class="chapo" data-revele>Chaque Short s'ouvre dans un vrai éditeur : timeline, coupes à la lame, sous-titres, sons, transitions, volume par passage et cadrage. Aperçu en direct, puis export.</p>
     </div>
-  </section>
+    <div class="duo editeur-duo">
+      <div class="editeur-3d" data-revele="z">
+        <div class="editeur-cadre" id="ed-cadre">
+          <img src="img/editeur.jpg" alt="L'éditeur de ShortMaker : aperçu vertical, réglages des sous-titres, liste des textes et timeline" width="1600" height="900" loading="lazy" decoding="async">
+          <div id="ed-reperes"></div>
+        </div>
+      </div>
+      <div data-revele="d">
+        <p class="petit">Clique sur un repère pour découvrir l'éditeur.</p>
+        <div class="liste-reperes" id="ed-liste"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <section class="section" id="aide">
-    <h2>Aide</h2>
-    <div class="grille grille-3">
-      <article class="carte"><h3>Mises à jour</h3><p>ShortMaker vérifie lui-même les nouvelles versions, les télécharge en arrière-plan et te propose de les installer. Il ne le fait jamais pendant une création ou un export.</p></article>
-      <article class="carte"><h3>Désinstaller</h3><p>Paramètres de Windows › Applications › ShortMaker › Désinstaller. On te demande si tu veux aussi supprimer tes projets et tes Shorts.</p></article>
-      <article class="carte"><h3>Un problème ?</h3><p>Décris ce qui s’est passé, avec le fichier journal (menu Aide › Ouvrir le dossier des journaux).</p><a class="btn btn-fantome" id="lien-bug" aria-disabled="true">Signaler un problème</a></article>
+<!-- ================= 6. RÉSULTAT ================= -->
+<section class="section chapitre" id="resultat" aria-labelledby="t-res">
+  <div class="conteneur">
+    <div class="section-titre centre">
+      <span class="num">06 — LE RÉSULTAT</span>
+      <h2 id="t-res" class="mots">Avant, <span class="degrade">après.</span></h2>
+      <p class="chapo" data-revele>Glisse la poignée : à gauche la vidéo d'origine en 16:9, à droite les Shorts verticaux que ShortMaker en tire.</p>
     </div>
-  </section>
+    <div class="onglets-ex"><div class="choix" role="group" aria-label="Exemple" id="ex-choix"><button type="button" data-e="duo" aria-pressed="true">Conversation à deux</button><button type="button" data-e="solo" aria-pressed="false">Face caméra</button><button type="button" data-e="split" aria-pressed="false">Écran partagé</button></div></div>
+    <div class="comparateur" id="comparateur" data-revele="z">
+      <canvas id="cmp-avant" width="960" height="540"></canvas>
+      <div class="apres" id="cmp-apres"><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas></div>
+      <span class="etiq-av">Avant · 16:9</span><span class="etiq-ap">Après · 9:16</span>
+      <div class="poignee" id="poignee"><button type="button" aria-label="Déplacer la séparation avant / après" role="slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></button></div>
+    </div>
+    <p class="note-demo">Illustration animée. <a href="demonstrations.html">Voir toutes les démonstrations</a></p>
+  </div>
+</section>
+
+<!-- ================= 100 % LOCAL ================= -->
+<section class="section" aria-labelledby="t-local">
+  <div class="conteneur">
+    <div class="section-titre centre">
+      <span class="etiquette">Vie privée</span>
+      <h2 id="t-local" class="mots">Tes vidéos <span class="degrade">ne quittent jamais</span> ton ordinateur.</h2>
+      <p class="chapo" data-revele>Transcription, reconnaissance des visages et des voix, IA de montage : tout le traitement se fait chez toi. Pas de compte, pas d'abonnement, pas d'envoi sur un serveur.</p>
+    </div>
+    <div class="grille g3">
+      <article class="carte" data-revele style="--d:0s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>100 % local</h3><p>Aucune vidéo envoyée sur internet. Après l'installation, ça marche sans connexion.</p></article>
+      <article class="carte" data-revele style="--d:.08s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/></svg></span><h3>IA gratuite</h3><p>Une IA installée sur ton ordinateur, une seule fois. Aucune clé, aucun frais par vidéo.</p></article>
+      <article class="carte" data-revele style="--d:.16s"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span><h3>Mises à jour en un clic</h3><p>Proposées à l'ouverture, installées toutes seules. Tes projets sont conservés.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPEL FINAL ================= -->
+<section class="section" style="padding-top:0">
+  <div class="conteneur">
+    <div class="appel" data-revele="z">
+      <img class="appel-logo" src="img/shortmaker-symbole.svg" alt="" width="74" height="74">
+      <h2 class="mots">Ta prochaine vidéo mérite <span class="degrade">dix vies de plus.</span></h2>
+      <p class="chapo">Télécharge ShortMaker, ouvre une vidéo, choisis la durée : tes Shorts sont prêts.</p>
+      <div class="actions">
+        <a class="btn btn-grand" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger pour Windows</a>
+        <a class="btn btn-grand btn-fantome" href="comment-ca-marche.html">Comment ça marche <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+      <p class="hero-info">Gratuit · sans compte · Windows 10 et 11 (64 bits)</p>
+    </div>
+  </div>
+</section>
+
 </main>
-
 <footer class="pied">
-  <p><img src="img/icone.png" alt="" width="22" height="22"> ShortMaker · logiciel de création de Shorts · <span id="pied-version"></span></p>
-  <p class="petit">À utiliser avec tes vidéos ou celles dont tu as les droits. Composants tiers : Electron, Python, FFmpeg (GPL v3), faster-whisper, OpenCV… détails dans le fichier LICENCES-TIERS.txt installé avec l’application.</p>
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><img src="img/shortmaker-symbole.svg" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
+        <p>Transforme tes longues vidéos 16:9 en Shorts verticaux prêts à poster sur TikTok, Instagram Reels et YouTube Shorts. Gratuit, sans compte, tout se passe sur ton ordinateur.</p>
+      </div>
+      <div><h4>Logiciel</h4><ul><li><a href="fonctionnalites.html">Fonctionnalités</a></li><li><a href="comment-ca-marche.html">Comment ça marche</a></li><li><a href="demonstrations.html">Démonstrations</a></li></ul></div>
+      <div><h4>Obtenir</h4><ul><li><a href="telechargement.html">Téléchargement</a></li><li><a href="telechargement.html#notes">Notes de version</a></li><li><a href="telechargement.html#configuration">Configuration requise</a></li></ul></div>
+      <div><h4>Aide</h4><ul><li><a href="faq.html">Questions fréquentes</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#probleme">Signaler un problème</a></li><li><a href="compte.html">Mon compte</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="pied-bas"><span>© <span data-annee></span> ShortMaker · <span data-version="version "></span></span><span>À utiliser avec tes vidéos ou celles dont tu as les droits.</span></div>
+  </div>
 </footer>
-
-<div class="loupe" id="loupe" hidden><img alt=""></div>
-<script src="config.js"></script>
-<script src="site.js"></script>
 </body>
 </html>

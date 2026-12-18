@@ -1,0 +1,165 @@
+/* ShortMaker — comportements communs à toutes les pages : menu, apparitions au défilement, halo du curseur,
+   boutons de téléchargement (vrais fichiers de la dernière version publiée sur GitHub, jamais de lien fictif). */
+(function () {
+  'use strict';
+  const SM = window.SM = window.SM || {};
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  SM.$ = $; SM.$$ = $$;
+  SM.lent = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  SM.tactile = window.matchMedia('(hover: none)').matches;
+
+  // en-tête : fond plus opaque après le haut de page
+  const ent = $('.entete');
+  const majEntete = () => ent && ent.classList.toggle('defile', window.scrollY > 30);
+  majEntete(); addEventListener('scroll', majEntete, { passive: true });
+
+  // menu mobile
+  const burger = $('#burger'), nav = $('#nav');
+  if (burger && nav) {
+    burger.addEventListener('click', () => { const o = nav.classList.toggle('ouvert'); burger.setAttribute('aria-expanded', String(o)); });
+    nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('ouvert'); burger.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('ouvert')) { nav.classList.remove('ouvert'); burger.setAttribute('aria-expanded', 'false'); burger.focus(); } });
+  }
+
+  // titres découpés en mots qui montent un par un
+  $$('.mots').forEach((el) => {
+    if (el.dataset.pret) return; el.dataset.pret = 1;
+    let i = 0;
+    const couper = (n) => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((m) => {
+          if (!m) return;
+          if (/^\s+$/.test(m)) { f.appendChild(document.createTextNode(m)); return; }
+          const o = document.createElement('span'); o.className = 'mot';
+          const d = document.createElement('span'); d.textContent = m; d.style.setProperty('--i', i++); o.appendChild(d); f.appendChild(o);
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1 && !n.classList.contains('mot')) {
+        if (n.classList.contains('degrade')) {          // un mot en dégradé reste d'un seul tenant (le dégradé couvre tout le groupe)
+          const o = document.createElement('span'); o.className = 'mot'; n.replaceWith(o);
+          const d = document.createElement('span'); d.style.setProperty('--i', i++); d.appendChild(n); o.appendChild(d);
+        } else Array.from(n.childNodes).forEach(couper);
+      }
+    };
+    Array.from(el.childNodes).forEach(couper);
+  });
+
+  // apparitions au défilement
+  const cibles = $$('[data-revele], .mots');
+  if ('IntersectionObserver' in window && !SM.lent) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    cibles.forEach((c) => io.observe(c));
+  } else cibles.forEach((c) => c.classList.add('vu'));
+
+  // halo qui suit le curseur + reflets sur les boutons et les cartes
+  if (!SM.tactile && !SM.lent) {
+    const halo = document.createElement('div'); halo.className = 'halo'; halo.setAttribute('aria-hidden', 'true'); document.body.appendChild(halo);
+    let hx = -999, hy = -999, x = hx, y = hy, raf = 0;
+    const suivre = () => { x += (hx - x) * 0.14; y += (hy - y) * 0.14; halo.style.setProperty('--hx', x + 'px'); halo.style.setProperty('--hy', y + 'px'); raf = Math.abs(hx - x) + Math.abs(hy - y) > 0.5 ? requestAnimationFrame(suivre) : 0; };
+    addEventListener('pointermove', (e) => { hx = e.clientX; hy = e.clientY; if (!raf) raf = requestAnimationFrame(suivre); }, { passive: true });
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest && e.target.closest('.btn, .carte');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  }
+
+  // ------------------------------------------------------------ téléchargement
+  const cfg = window.SHORTMAKER_SITE || {};
+  const FICHIER = 'ShortMaker-Setup.exe';
+  const estWindows = /Win/.test(navigator.platform || navigator.userAgent) && !/Android|iPhone|iPad/i.test(navigator.userAgent);
+  SM.depot = cfg.depot || null;
+  SM.lienDirect = SM.depot ? `https://github.com/${SM.depot}/releases/latest/download/${FICHIER}` : null;
+  SM.estWindows = estWindows;
+  // Les boutons « data-dl » ouvrent un petit menu : on choisit Windows ou Mac.
+  // Sans JavaScript, ils mènent simplement à la page Téléchargement.
+  const ICO_WIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.5v7H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>';
+  const ICO_MAC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>';
+  const estMac = /Mac/.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent);
+  let menuDl = null, boutonOuvert = null;
+  const fermerMenuDl = (rendreFocus) => {
+    if (!menuDl || menuDl.hidden) return;
+    menuDl.hidden = true;
+    if (boutonOuvert) { boutonOuvert.setAttribute('aria-expanded', 'false'); if (rendreFocus) boutonOuvert.focus(); }
+    boutonOuvert = null;
+  };
+  const construireMenuDl = () => {
+    const pageDl = $('[data-dl]') ? ($('[data-dl]').dataset.page || 'telechargement.html') : 'telechargement.html';
+    menuDl = document.createElement('div');
+    menuDl.className = 'menu-dl'; menuDl.id = 'menu-dl'; menuDl.setAttribute('role', 'menu'); menuDl.hidden = true;
+    menuDl.innerHTML =
+      `<a role="menuitem" class="choix-os" data-os="win" href="${SM.lienDirect || pageDl}"${SM.lienDirect ? ' download' : ''}>${ICO_WIN}<span><b>Windows</b><small>Windows 10 et 11 · 64 bits</small></span>${estWindows ? '<em>Ton ordinateur</em>' : ''}</a>` +
+      `<a role="menuitem" class="choix-os" data-os="mac" href="${pageDl}">${ICO_MAC}<span><b>macOS</b><small>Vérification…</small></span>${estMac ? '<em>Ton ordinateur</em>' : ''}</a>` +
+      `<a role="menuitem" class="menu-dl-plus" href="${pageDl}">Configuration et notes de version →</a>`;
+    document.body.appendChild(menuDl);
+    const mac = menuDl.querySelector('[data-os="mac"]');
+    const pasEncore = () => {
+      mac.classList.add('indispo'); mac.setAttribute('aria-disabled', 'true'); mac.removeAttribute('href'); mac.tabIndex = -1;
+      mac.querySelector('small').textContent = 'Bientôt disponible';
+    };
+    // La version Mac n'est proposée que si la dernière version publiée contient vraiment un fichier .dmg.
+    SM.derniereVersion().then((rel) => {
+      const actifs = (rel && rel.assets) || [];
+      const dmg = actifs.find((a) => /arm64.*\.dmg$/i.test(a.name)) || actifs.find((a) => /\.dmg$/i.test(a.name));
+      if (dmg) { mac.href = dmg.browser_download_url; mac.setAttribute('download', ''); mac.querySelector('small').textContent = /arm64/i.test(dmg.name) ? 'Apple Silicon (M1 et plus)' : 'Télécharger pour Mac'; }
+      else pasEncore();
+      if (rel && !actifs.some((a) => /\.exe$/i.test(a.name))) { const w = menuDl.querySelector('[data-os="win"]'); w.href = pageDl; w.removeAttribute('download'); }
+    }).catch(() => { mac.querySelector('small').textContent = 'Voir la page Téléchargement'; });
+    menuDl.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a || a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+      fermerMenuDl(false);
+    });
+    menuDl.addEventListener('keydown', (e) => {
+      const items = [...menuDl.querySelectorAll('a:not([aria-disabled="true"])')];
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Tab') fermerMenuDl(false);
+    });
+    document.addEventListener('click', (e) => { if (menuDl.hidden || e.target.closest('#menu-dl, [data-dl]')) return; fermerMenuDl(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermerMenuDl(true); });
+    window.addEventListener('resize', () => fermerMenuDl(false));
+    window.addEventListener('scroll', () => { if (boutonOuvert) placerMenuDl(boutonOuvert); }, { passive: true });
+  };
+  const placerMenuDl = (bouton) => {
+    const r = bouton.getBoundingClientRect(), l = menuDl.offsetWidth, h = menuDl.offsetHeight, m = 10;
+    let x = r.left + r.width / 2 - l / 2;
+    x = Math.max(m, Math.min(x, innerWidth - l - m));
+    let y = r.bottom + 10;
+    if (y + h > innerHeight - m && r.top - h - 10 > m) y = r.top - h - 10;   // pas de place en dessous : on l'ouvre au-dessus
+    menuDl.style.left = x + 'px'; menuDl.style.top = y + 'px';
+  };
+  $$('[data-dl]').forEach((a) => {
+    a.href = a.dataset.page || 'telechargement.html';
+    a.setAttribute('aria-haspopup', 'menu'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', 'menu-dl');
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // ouverture dans un nouvel onglet : on laisse faire
+      e.preventDefault();
+      if (!menuDl) construireMenuDl();
+      if (boutonOuvert === a) { fermerMenuDl(false); return; }
+      fermerMenuDl(false);
+      menuDl.hidden = false; boutonOuvert = a; a.setAttribute('aria-expanded', 'true');
+      placerMenuDl(a);
+      if (e.detail === 0) menuDl.querySelector('a').focus();   // ouvert au clavier : le focus va dans le menu
+    });
+  });
+
+  // Dernière version publiée (lue une fois, partagée par les pages qui l'affichent)
+  SM.derniereVersion = () => {
+    if (!SM.depot) return Promise.resolve(null);
+    if (SM._version) return SM._version;
+    SM._version = fetch(`https://api.github.com/repos/${SM.depot}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))));
+    return SM._version;
+  };
+  $$('[data-version]').forEach((el) => SM.derniereVersion().then((rel) => {
+    if (rel && rel.tag_name) el.textContent = (el.dataset.version || '') + String(rel.tag_name).replace(/^v/, '');
+  }).catch(() => {}));
+
+  // année du pied de page
+  $$('[data-annee]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();

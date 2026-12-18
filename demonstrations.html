@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Démonstrations avant / après — ShortMaker</title>
+<meta name="description" content="Compare une vidéo 16:9 et les Shorts 9:16 que ShortMaker en tire : conversation à deux, face caméra, écran partagé.">
+<link rel="canonical" href="https://shortmaker.de/demonstrations.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShortMaker">
+<meta property="og:title" content="Démonstrations avant / après — ShortMaker">
+<meta property="og:description" content="Compare une vidéo 16:9 et les Shorts 9:16 que ShortMaker en tire : conversation à deux, face caméra, écran partagé.">
+<meta property="og:url" content="https://shortmaker.de/demonstrations.html">
+<meta property="og:image" content="https://shortmaker.de/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=15">
+<script src="config.js?v=15" defer></script>
+<script src="js/commun.js?v=15" defer></script>
+<script src="js/scene.js?v=15" defer></script>
+<script src="js/demos.js?v=15" defer></script>
+<script src="js/pages.js?v=15" defer></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="entete">
+  <a class="marque" href="index.html" aria-label="ShortMaker, accueil"><img src="img/shortmaker-symbole.svg" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="fonctionnalites.html">Fonctionnalités</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="demonstrations.html" aria-current="page">Démonstrations</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a class="nav-mobile" href="telechargement.html">Téléchargement</a></nav>
+  <a class="btn btn-petit" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</header>
+<main id="contenu">
+<section class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Démonstrations</span></nav>
+    <span class="etiquette">Avant / après</span>
+    <h1 class="mots">Une vidéo 16:9, <span class="degrade">trois Shorts 9:16.</span></h1>
+    <p class="chapo" data-revele>Glisse la poignée pour comparer la vidéo d'origine et ce qu'en tire ShortMaker, selon le type de vidéo.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:50px">
+  <div class="conteneur">
+    <p class="avertissement" data-revele><span>ℹ️</span><span><b>Démonstrations animées.</b> Ces exemples sont dessinés en direct pour montrer le principe (personnes, cadrage, sous-titres). Ce ne sont pas des vidéos réelles de créateurs.</span></p>
+    <div class="demos">
+      <article class="demo-carte" data-revele>
+        <header><h2 style="font-size:clamp(24px,2.6vw,34px)">Conversation à deux</h2><p>Chaque Short suit la personne qui parle, ou les montre toutes les deux.</p></header>
+        <div class="onglets-ex" hidden><div class="choix"></div></div>
+        <div class="comparateur" data-ex="duo"><canvas width="960" height="540"></canvas><div class="apres"><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas></div><span class="etiq-av">Avant · 16:9</span><span class="etiq-ap">Après · 9:16</span><div class="poignee"><button type="button" aria-label="Déplacer la séparation avant / après" role="slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></button></div></div>
+      </article>
+      <article class="demo-carte" data-revele>
+        <header><h2 style="font-size:clamp(24px,2.6vw,34px)">Face caméra</h2><p>Une seule personne : trois passages différents, centrés sur elle, sous-titrés.</p></header>
+        <div class="onglets-ex" hidden><div class="choix"></div></div>
+        <div class="comparateur" data-ex="solo"><canvas width="960" height="540"></canvas><div class="apres"><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas></div><span class="etiq-av">Avant · 16:9</span><span class="etiq-ap">Après · 9:16</span><div class="poignee"><button type="button" aria-label="Déplacer la séparation avant / après" role="slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></button></div></div>
+      </article>
+      <article class="demo-carte" data-revele>
+        <header><h2 style="font-size:clamp(24px,2.6vw,34px)">Échanges rapides : écran partagé</h2><p>Quand on se répond du tac au tac, chacun garde sa moitié d'écran.</p></header>
+        <div class="onglets-ex" hidden><div class="choix"></div></div>
+        <div class="comparateur" data-ex="split"><canvas width="960" height="540"></canvas><div class="apres"><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas><canvas width="216" height="384"></canvas></div><span class="etiq-av">Avant · 16:9</span><span class="etiq-ap">Après · 9:16</span><div class="poignee"><button type="button" aria-label="Déplacer la séparation avant / après" role="slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></button></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="conteneur">
+    <div class="section-titre centre"><h2 class="mots">Et dans <span class="degrade">l'application</span></h2><p class="chapo" data-revele>Captures réelles de ShortMaker, avec une vidéo d'exemple.</p></div>
+    <div class="grille g2">
+      <figure class="bf-visuel" data-revele><img src="img/app-resultats.jpg" alt="Shorts créés, prêts à télécharger" width="1600" height="900" loading="lazy"><figcaption>Tes Shorts, prêts à télécharger</figcaption></figure>
+      <figure class="bf-visuel" data-revele style="--d:.08s"><img src="img/editeur.jpg" alt="Éditeur de ShortMaker" width="1600" height="900" loading="lazy"><figcaption>L'éditeur et sa timeline</figcaption></figure>
+      <figure class="bf-visuel" data-revele><img src="img/app-bibliotheque.jpg" alt="Bibliothèque et corbeille" width="1600" height="900" loading="lazy"><figcaption>La bibliothèque</figcaption></figure>
+      <figure class="bf-visuel" data-revele style="--d:.08s"><img src="img/app-reglages.jpg" alt="Assistant, étape Caméra" width="1600" height="900" loading="lazy"><figcaption>L'assistant de réglages</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="conteneur">
+    <div class="appel" data-revele="z">
+      <h2 class="mots">À toi de voir <span class="degrade">avec tes vidéos.</span></h2>
+      <div class="actions"><a class="btn btn-grand" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger ShortMaker</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><img src="img/shortmaker-symbole.svg" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
+        <p>Transforme tes longues vidéos 16:9 en Shorts verticaux prêts à poster sur TikTok, Instagram Reels et YouTube Shorts. Gratuit, sans compte, tout se passe sur ton ordinateur.</p>
+      </div>
+      <div><h4>Logiciel</h4><ul><li><a href="fonctionnalites.html">Fonctionnalités</a></li><li><a href="comment-ca-marche.html">Comment ça marche</a></li><li><a href="demonstrations.html">Démonstrations</a></li></ul></div>
+      <div><h4>Obtenir</h4><ul><li><a href="telechargement.html">Téléchargement</a></li><li><a href="telechargement.html#notes">Notes de version</a></li><li><a href="telechargement.html#configuration">Configuration requise</a></li></ul></div>
+      <div><h4>Aide</h4><ul><li><a href="faq.html">Questions fréquentes</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#probleme">Signaler un problème</a></li><li><a href="compte.html">Mon compte</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="pied-bas"><span>© <span data-annee></span> ShortMaker · <span data-version="version "></span></span><span>À utiliser avec tes vidéos ou celles dont tu as les droits.</span></div>
+  </div>
+</footer>
+</body>
+</html>

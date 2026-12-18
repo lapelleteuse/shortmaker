@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon compte — ShortMaker</title>
+<meta name="description" content="Connecte-toi ou crée ton compte ShortMaker pour signaler un problème ou proposer une idée.">
+<link rel="canonical" href="https://shortmaker.de/compte.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShortMaker">
+<meta property="og:title" content="Mon compte — ShortMaker">
+<meta property="og:description" content="Connecte-toi ou crée ton compte ShortMaker pour signaler un problème ou proposer une idée.">
+<meta property="og:url" content="https://shortmaker.de/compte.html">
+<meta property="og:image" content="https://shortmaker.de/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css?v=15">
+<script src="config.js?v=15" defer></script>
+<script src="js/commun.js?v=15" defer></script>
+<script src="js/compte-firebase.js?v=15" defer></script>
+<script src="js/compte.js?v=15" defer></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="fond" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="entete">
+  <a class="marque" href="index.html" aria-label="ShortMaker, accueil"><img src="img/shortmaker-symbole.svg" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="fonctionnalites.html">Fonctionnalités</a><a href="comment-ca-marche.html">Comment ça marche</a><a href="demonstrations.html">Démonstrations</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a class="nav-mobile" href="telechargement.html">Téléchargement</a></nav>
+  <a class="btn btn-petit" data-dl href="telechargement.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Télécharger</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+</header>
+<main id="contenu">
+<section class="tete-page">
+  <div class="conteneur">
+    <nav class="fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>/</span><span>Mon compte</span></nav>
+    <span class="etiquette">Mon compte</span>
+    <h1 class="mots" id="compte-titre">Ton compte <span class="degrade">ShortMaker</span></h1>
+    <p class="chapo" data-revele id="compte-chapo">Un compte gratuit te permet de signaler un problème ou de proposer une idée. Le logiciel, lui, s'utilise sans compte.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:50px">
+  <div class="conteneur">
+    <div class="carte boite-compte" id="boite-compte" data-revele>
+      <p class="compte-chargement" id="compte-chargement">Chargement…</p>
+
+      <!-- pas connecté -->
+      <div id="vue-anonyme" hidden>
+        <div class="choix choix-large" role="group" aria-label="Se connecter ou créer un compte">
+          <button type="button" data-onglet="connexion" aria-pressed="true">Se connecter</button>
+          <button type="button" data-onglet="inscription" aria-pressed="false">Créer un compte</button>
+        </div>
+        <button class="btn btn-fantome btn-google" type="button" id="btn-google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" stroke="none" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" stroke="none" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.96 10.96 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg><span>Continuer avec Google</span></button>
+        <div class="separateur"><span>ou avec ton e-mail</span></div>
+        <form id="form-compte" novalidate>
+          <label class="champ" data-pour-onglet="inscription" hidden><span>Ton prénom ou pseudo <i>facultatif</i></span>
+            <input name="nom" maxlength="60" autocomplete="nickname"></label>
+          <label class="champ"><span>Adresse e-mail</span>
+            <input name="email" type="email" maxlength="200" autocomplete="email" required></label>
+          <label class="champ"><span>Mot de passe <i data-pour-onglet="inscription" hidden>8 caractères minimum</i></span>
+            <input name="mdp" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
+          <button class="btn" type="submit" id="btn-compte"><span>Se connecter</span></button>
+          <button class="lien-discret" type="button" id="btn-oubli" data-pour-onglet="connexion">Mot de passe oublié ?</button>
+          <p class="petit form-note" data-pour-onglet="inscription" hidden>En créant un compte, tu acceptes que ton adresse e-mail soit conservée pour te connecter et te répondre. Détails sur la page <a href="confidentialite.html">Confidentialité</a>.</p>
+        </form>
+      </div>
+
+      <!-- connecté -->
+      <div id="vue-connecte" hidden>
+        <div class="compte-identite"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div><b id="compte-nom"></b><span id="compte-email"></span></div></div>
+        <div class="compte-actions">
+          <a class="btn" href="contact.html#probleme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg><span>Signaler un problème</span></a>
+          <a class="btn btn-fantome" href="contact.html#idee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Proposer une idée</span></a>
+        </div>
+        <div class="compte-bas">
+          <button class="btn btn-fantome btn-petit" type="button" id="btn-sortie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Se déconnecter</span></button>
+          <button class="lien-discret danger" type="button" id="btn-supprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Supprimer mon compte</button>
+        </div>
+      </div>
+
+      <p class="form-etat" id="compte-etat" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div>
+        <a class="marque" href="index.html"><img src="img/shortmaker-symbole.svg" alt="" width="34" height="34"><span>Short<b>Maker</b></span></a>
+        <p>Transforme tes longues vidéos 16:9 en Shorts verticaux prêts à poster sur TikTok, Instagram Reels et YouTube Shorts. Gratuit, sans compte, tout se passe sur ton ordinateur.</p>
+      </div>
+      <div><h4>Logiciel</h4><ul><li><a href="fonctionnalites.html">Fonctionnalités</a></li><li><a href="comment-ca-marche.html">Comment ça marche</a></li><li><a href="demonstrations.html">Démonstrations</a></li></ul></div>
+      <div><h4>Obtenir</h4><ul><li><a href="telechargement.html">Téléchargement</a></li><li><a href="telechargement.html#notes">Notes de version</a></li><li><a href="telechargement.html#configuration">Configuration requise</a></li></ul></div>
+      <div><h4>Aide</h4><ul><li><a href="faq.html">Questions fréquentes</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#probleme">Signaler un problème</a></li><li><a href="compte.html">Mon compte</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="pied-bas"><span>© <span data-annee></span> ShortMaker · <span data-version="version "></span></span><span>À utiliser avec tes vidéos ou celles dont tu as les droits.</span></div>
+  </div>
+</footer>
+</body>
+</html>
