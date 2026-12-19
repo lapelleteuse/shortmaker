@@ -179,7 +179,7 @@
             ...(u.email ? { email: u.email, replyto: u.email } : {}), botcheck: false }) }).catch(() => {});
       }
       form.reset(); images = []; majImages(); choisir(type);
-      etat.textContent = (type === 'bug' ? 'Merci ! Ton signalement est bien envoyé.' : 'Merci ! Ton idée est bien envoyée.') + (u.email ? ' Si besoin, on te répondra à ' + u.email + '.' : '');
+      etat.textContent = (type === 'bug' ? "Merci ! Ton signalement a bien été envoyé à l'équipe ShortMaker." : "Merci ! Ton idée a bien été envoyée à l'équipe ShortMaker.") + (u.email ? " Si on a besoin de plus d'infos, on t'écrira à " + u.email + '.' : '');
       etat.className = 'form-etat ok';
     } catch (err) {
       etat.textContent = err && err.code === 'permission-denied' ? 'Envoi refusé : reconnecte-toi puis réessaie.' : "L'envoi n'a pas marché (connexion ou service indisponible). Ton texte est toujours là : réessaie dans un instant.";
