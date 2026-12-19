@@ -16,11 +16,11 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=18">
-<script src="config.js?v=18" defer></script>
-<script src="js/commun.js?v=18" defer></script>
-<script src="js/compte-firebase.js?v=18" defer></script>
-<script src="js/contact.js?v=18" defer></script>
+<link rel="stylesheet" href="css/site.css?v=21">
+<script src="config.js?v=21" defer></script>
+<script src="js/commun.js?v=21" defer></script>
+<script src="js/compte-firebase.js?v=21" defer></script>
+<script src="js/contact.js?v=21" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -97,6 +97,32 @@
           <textarea name="idee" rows="4" maxlength="4000" placeholder="Ex. : pouvoir choisir la couleur du contour des sous-titres."></textarea></label>
         <label class="champ"><span>Pourquoi ce serait utile <i>facultatif</i></span>
           <textarea name="utilite" rows="3" maxlength="3000" placeholder="Ce que ça changerait pour toi."></textarea></label>
+      </div>
+
+      <div class="pj">
+        <div class="champ"><span>Captures d'écran <i>facultatif, 3 images maximum</i></span>
+          <label class="pj-zone" id="pj-zone" for="pj-images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span><b>Ajouter des images</b><small>Clique, glisse-les ici, ou colle une capture avec Ctrl + V. Elles sont allégées automatiquement.</small></span></label>
+          <input type="file" id="pj-images" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="pj-fichier">
+          <div class="pj-liste" id="pj-liste"></div>
+        </div>
+        <label class="champ"><span>Lien vers une vidéo <i>facultatif</i></span>
+          <input name="video" type="url" maxlength="500" placeholder="https://youtu.be/… ou https://drive.google.com/…"></label>
+        <details class="pj-aide" id="pj-aide">
+          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Comment envoyer une capture d'écran ou une vidéo ?</summary>
+          <div class="pj-aide-corps">
+            <div><h4>Une capture d'écran</h4>
+              <p>Appuie sur <kbd>Windows</kbd> + <kbd>Maj</kbd> + <kbd>S</kbd>, sélectionne la zone, puis reviens ici et fais <kbd>Ctrl</kbd> + <kbd>V</kbd> : l'image s'ajoute toute seule. Sur Mac : <kbd>Cmd</kbd> + <kbd>Maj</kbd> + <kbd>4</kbd>.</p></div>
+            <div><h4>Filmer ton écran</h4>
+              <p>Windows 11 : <kbd>Windows</kbd> + <kbd>Maj</kbd> + <kbd>R</kbd> (outil Capture d'écran). Windows 10 : <kbd>Windows</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd> (Xbox Game Bar). Mac : <kbd>Cmd</kbd> + <kbd>Maj</kbd> + <kbd>5</kbd>.</p></div>
+            <div><h4>Envoyer la vidéo</h4>
+              <p>Une vidéo est trop lourde pour ce formulaire : mets-la en ligne, puis colle son lien dans « Lien vers une vidéo ».</p>
+              <ul>
+                <li><b>YouTube</b> : Créer › Importer une vidéo, choisis la visibilité <i>Non répertoriée</i> (seules les personnes qui ont le lien la voient), puis copie le lien.</li>
+                <li><b>Google Drive</b> : importe la vidéo, clic droit › Partager › <i>Tous les utilisateurs disposant du lien</i>, puis Copier le lien.</li>
+                <li><b>WeTransfer</b> : sur wetransfer.com, ajoute la vidéo, choisis <i>Obtenir un lien</i>, puis copie-le.</li>
+              </ul></div>
+          </div>
+        </details>
       </div>
 
       </fieldset>

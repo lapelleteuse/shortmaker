@@ -199,6 +199,24 @@
     });
   })();
 
+  // Après un clic sur « Télécharger pour Windows » : le téléchargement part, et on prévient tout de suite de l'écran bleu
+  // de Windows (SmartScreen), au moment où la personne va ouvrir le fichier.
+  const pageDlAnnonce = /telecharger\//.test(location.pathname) ? '../telechargement.html' : 'telechargement.html';
+  SM.annonceTelechargement = () => {
+    let a = $('#annonce-dl');
+    if (!a) {
+      a = document.createElement('div'); a.id = 'annonce-dl'; a.className = 'annonce-dl'; a.setAttribute('role', 'status');
+      a.innerHTML = '<span class="ok" aria-hidden="true">✓</span><div><b>Téléchargement lancé</b><p>Quand tu ouvriras le fichier, si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i>.</p><a href="' + pageDlAnnonce + '#ecran-bleu">Voir en images →</a></div><button type="button" aria-label="Fermer">×</button>';
+      a.querySelector('button').addEventListener('click', () => { a.hidden = true; });
+      document.body.appendChild(a);
+    }
+    a.hidden = false; a.style.animation = 'none'; void a.offsetWidth; a.style.animation = '';
+  };
+  document.addEventListener('click', (e) => {
+    const l = e.target.closest('a[href]'); if (!l || e.defaultPrevented) return;
+    if (/\.exe(\?|$)/i.test(l.getAttribute('href') || '')) setTimeout(SM.annonceTelechargement, 150);
+  });
+
   // Le logo ShortMaker ramène toujours tout en haut de l'accueil (sur l'accueil même : remontée en douceur, sans recharger)
   const surAccueil = /(^|\/)(index\.html)?$/.test(location.pathname);
   $$('a.marque').forEach((a) => a.addEventListener('click', (e) => {

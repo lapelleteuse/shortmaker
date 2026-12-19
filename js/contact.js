@@ -77,6 +77,55 @@
     setTimeout(depuisAdresse, 60);
     return;
   }
+  // --- captures d'écran : 3 au maximum, allégées dans le navigateur (≈ 200 Ko chacune) avant d'être rangées avec le message
+  const MAX_IMG = 3, POIDS_MAX = 220000;
+  let images = [];                                                          // [{ nom, data (data:image/jpeg;base64,...) }]
+  const listeImg = $('#pj-liste'), entreeImg = $('#pj-images'), zone = $('#pj-zone');
+  const majImages = () => {
+    listeImg.innerHTML = images.map((im, i) => `<figure><img src="${im.data}" alt="Capture ${i + 1}"><button type="button" data-retirer="${i}" aria-label="Retirer cette image">×</button></figure>`).join('');
+    zone.classList.toggle('pleine', images.length >= MAX_IMG);
+    zone.querySelector('b').textContent = images.length >= MAX_IMG ? '3 images ajoutées (maximum)' : images.length ? 'Ajouter une autre image' : 'Ajouter des images';
+  };
+  const alleger = (fichier) => new Promise((ok, ko) => {
+    const url = URL.createObjectURL(fichier), img = new Image();
+    img.onload = () => {
+      let cote = 1600, qualite = 0.82, data = '';
+      for (let essai = 0; essai < 8; essai++) {
+        const k = Math.min(1, cote / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+        const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+        data = c.toDataURL('image/jpeg', qualite);
+        if (data.length * 0.75 <= POIDS_MAX) break;
+        if (qualite > 0.55) qualite -= 0.12; else cote = Math.round(cote * 0.8);
+      }
+      URL.revokeObjectURL(url); ok(data);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); ko(new Error('image illisible')); };
+    img.src = url;
+  });
+  const ajouterImages = async (fichiers) => {
+    const liste = [...fichiers].filter((f) => /^image\//.test(f.type));
+    if (!liste.length) return;
+    let refus = 0;
+    for (const f of liste) {
+      if (images.length >= MAX_IMG) { refus++; continue; }
+      if (f.size > 25e6) { refus++; continue; }
+      try { images.push({ nom: (f.name || 'capture').slice(0, 80), data: await alleger(f) }); } catch (e) { refus++; }
+    }
+    majImages();
+    if (refus) { etat.textContent = images.length >= MAX_IMG ? '3 images au maximum : les autres n’ont pas été ajoutées.' : 'Une image n’a pas pu être lue.'; etat.className = 'form-etat ko'; }
+  };
+  entreeImg.addEventListener('change', () => { ajouterImages(entreeImg.files); entreeImg.value = ''; });
+  listeImg.addEventListener('click', (e) => { const b = e.target.closest('[data-retirer]'); if (b) { images.splice(+b.dataset.retirer, 1); majImages(); } });
+  ['dragenter', 'dragover'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.add('survol'); }));
+  ['dragleave', 'drop'].forEach((ev) => zone.addEventListener(ev, (e) => { e.preventDefault(); zone.classList.remove('survol'); }));
+  zone.addEventListener('drop', (e) => { if (!champs.disabled) ajouterImages(e.dataTransfer.files); });
+  document.addEventListener('paste', (e) => {                                // Ctrl + V d'une capture d'écran, n'importe où dans le formulaire
+    if (champs.disabled || !form.contains(document.activeElement) && document.activeElement !== document.body) return;
+    const f = [...(e.clipboardData && e.clipboardData.files || [])].filter((x) => /^image\//.test(x.type));
+    if (f.length) { e.preventDefault(); ajouterImages(f); }
+  });
+
   const C = window.SMCompte; C.init(cfg.firebase);
   bloquer('Chargement…');
   let premier = true;
@@ -99,6 +148,11 @@
       f[principal].closest('.champ').classList.add('erreur'); f[principal].focus();
       etat.textContent = type === 'bug' ? 'Décris le problème en quelques mots.' : 'Décris ton idée en quelques mots.'; etat.className = 'form-etat ko'; return;
     }
+    const video = val('video');
+    if (video && !/^https:\/\/\S+\.\S+/i.test(video)) {
+      f.video.closest('.champ').classList.add('erreur'); f.video.focus();
+      etat.textContent = 'Le lien de la vidéo doit commencer par https:// (copie-le depuis YouTube, Google Drive ou WeTransfer).'; etat.className = 'form-etat ko'; return;
+    }
     const resume = val(principal).replace(/\s+/g, ' ').slice(0, 70);
     const donnees = type === 'bug'
       ? { 'Type': 'Problème', 'Ce qui s\'est passé': val('probleme'), 'Comment le reproduire': val('etapes') || '—', 'Système': val('systeme'), 'Version': val('version') || 'non précisée' }
@@ -113,15 +167,18 @@
         details: type === 'bug' ? val('etapes') : val('utilite'),
         systeme: type === 'bug' ? val('systeme') : '', version: type === 'bug' ? val('version') : '',
         navigateur: ua.slice(0, 200),
+        images: images.map((im) => im.data), video,
       });
       // 2) copie par e-mail à l'équipe (si elle échoue, le message est quand même enregistré)
       if (cfg.formulaire) {
         fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ access_key: cfg.formulaire, subject: `[ShortMaker] ${type === 'bug' ? 'Problème' : 'Idée'} : ${resume}`, from_name: 'Site ShortMaker',
-            ...donnees, 'Compte': (u.displayName ? u.displayName + ' · ' : '') + (u.email || u.uid), 'Navigateur': ua.slice(0, 200),
+            ...donnees,
+            'Pièces jointes': (images.length ? `${images.length} image${images.length > 1 ? 's' : ''} (à voir sur ta page « Mes messages » : https://shortmaker.de/messages.html)` : 'aucune image') + (video ? ` · vidéo : ${video}` : ''),
+            'Compte': (u.displayName ? u.displayName + ' · ' : '') + (u.email || u.uid), 'Navigateur': ua.slice(0, 200),
             ...(u.email ? { email: u.email, replyto: u.email } : {}), botcheck: false }) }).catch(() => {});
       }
-      form.reset(); choisir(type);
+      form.reset(); images = []; majImages(); choisir(type);
       etat.textContent = (type === 'bug' ? 'Merci ! Ton signalement est bien envoyé.' : 'Merci ! Ton idée est bien envoyée.') + (u.email ? ' Si besoin, on te répondra à ' + u.email + '.' : '');
       etat.className = 'form-etat ok';
     } catch (err) {

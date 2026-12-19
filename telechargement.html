@@ -16,10 +16,10 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css?v=18">
-<script src="config.js?v=18" defer></script>
-<script src="js/commun.js?v=18" defer></script>
-<script src="js/telechargement.js?v=18" defer></script>
+<link rel="stylesheet" href="css/site.css?v=21">
+<script src="config.js?v=21" defer></script>
+<script src="js/commun.js?v=21" defer></script>
+<script src="js/telechargement.js?v=21" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -55,6 +55,35 @@
       </article>
     </div>
 
+    <article class="carte ecran-bleu" id="ecran-bleu" data-revele>
+      <div class="eb-texte">
+        <span class="etiquette">Au premier lancement</span>
+        <h2>Windows affiche un écran bleu ? <span class="degrade">C'est normal.</span></h2>
+        <p>Windows montre « Windows a protégé votre ordinateur » pour toute nouvelle application qui n'est pas encore signée par un certificat payant. Ce n'est pas une alerte qui vise ShortMaker : il suffit de deux clics pour continuer.</p>
+        <ol class="eb-etapes">
+          <li><b>1</b><span>Clique sur <i>Informations complémentaires</i>.</span></li>
+          <li><b>2</b><span>Clique sur <i>Exécuter quand même</i>. L'installation démarre.</span></li>
+        </ol>
+        <p class="petit">Pour être sûr d'avoir le fichier officiel, tu peux <a href="#verifier">vérifier son empreinte</a>.</p>
+      </div>
+      <div class="eb-fenetres" aria-hidden="true">
+        <div class="eb-fen">
+          <span class="eb-x">×</span>
+          <b>Windows a protégé votre ordinateur</b>
+          <p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue. L'exécution de cette application peut mettre votre ordinateur en danger.</p>
+          <span class="eb-lien">Informations complémentaires<em>1</em></span>
+          <span class="eb-bouton">Ne pas exécuter</span>
+        </div>
+        <div class="eb-fen">
+          <span class="eb-x">×</span>
+          <b>Windows a protégé votre ordinateur</b>
+          <p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue. L'exécution de cette application peut mettre votre ordinateur en danger.</p>
+          <p class="eb-info">Application : ShortMaker-Setup.exe<br>Éditeur : Éditeur inconnu</p>
+          <span class="eb-boutons"><span class="eb-bouton eb-cible">Exécuter quand même<em>2</em></span><span class="eb-bouton">Ne pas exécuter</span></span>
+        </div>
+      </div>
+    </article>
+
     <div class="grille g2" style="margin-top:16px">
       <article class="carte" id="configuration" data-revele>
         <h3>Configuration requise</h3>
@@ -69,7 +98,7 @@
         <h3>Installation</h3>
         <ol style="margin:12px 0 0;padding-left:20px;color:var(--doux)">
           <li>Télécharge l'installateur et ouvre-le : il s'installe en un clic.</li>
-          <li>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i> (tant que l'application n'est pas signée).</li>
+          <li>Si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i> (<a href="#ecran-bleu">voir en images</a>).</li>
           <li>Un raccourci est créé sur le Bureau et dans le menu Démarrer.</li>
           <li>Au premier lancement, ShortMaker installe ses composants d'analyse (une seule fois).</li>
         </ol>

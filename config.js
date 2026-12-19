@@ -16,5 +16,6 @@ window.SHORTMAKER_SITE = {
     messagingSenderId: "633899872977",
     appId: "1:633899872977:web:d027e2239195c93ad1cbf0"
   },
+  equipe: "shortmaker.official01@gmail.com",   // le seul compte qui peut lire les messages (page Mes messages)
   contact: "shortmaker.official01@gmail.com"
 };
