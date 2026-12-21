@@ -232,4 +232,37 @@
 
   // année du pied de page
   $$('[data-annee]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* 1.0.1 : langue du site. Le choix est retenu ; sur une page en français, si le navigateur parle anglais, espagnol
+     ou allemand, une petite bulle propose la page dans cette langue (jamais de redirection automatique). */
+  (() => {
+    const actuelle = (document.documentElement.lang || 'fr').slice(0, 2);
+    const NOMS = { en: ['This site is also available in English.', 'View in English'], es: ['Este sitio también está disponible en español.', 'Ver en español'],
+      de: ['Diese Website gibt es auch auf Deutsch.', 'Auf Deutsch ansehen'] };
+    document.querySelectorAll('.langues-menu a[data-langue]').forEach((a) => a.addEventListener('click', () => {
+      try { localStorage.setItem('sm_langue_site', a.dataset.langue); } catch (e) { /* rien */ }
+    }));
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('details.langues[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    });
+    let choix = null;
+    try { choix = localStorage.getItem('sm_langue_site'); } catch (e) { /* rien */ }
+    if (actuelle !== 'fr' || choix) return;
+    const nav = (navigator.languages || [navigator.language || '']).map((l) => String(l).slice(0, 2).toLowerCase());
+    if (nav[0] === 'fr') return;
+    const cible = nav.find((l) => NOMS[l]);
+    const lien = cible && document.querySelector(`.langues-menu a[data-langue="${cible}"]`);
+    if (!lien) return;
+    const b = document.createElement('div');
+    b.className = 'suggestion-langue';
+    b.setAttribute('role', 'status');
+    b.lang = cible;
+    b.innerHTML = `<span></span><a></a><button type="button" aria-label="Close">✕</button>`;
+    b.querySelector('span').textContent = NOMS[cible][0];
+    b.querySelector('a').textContent = NOMS[cible][1];
+    b.querySelector('a').href = lien.getAttribute('href');
+    b.querySelector('a').addEventListener('click', () => { try { localStorage.setItem('sm_langue_site', cible); } catch (e) { /* rien */ } });
+    b.querySelector('button').addEventListener('click', () => { b.hidden = true; try { localStorage.setItem('sm_langue_site', 'fr'); } catch (e) { /* rien */ } });
+    setTimeout(() => document.body.appendChild(b), 1200);
+  })();
 })();

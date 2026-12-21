@@ -5,8 +5,10 @@
   const SM = window.SM, $ = SM.$;
   const FICHIER = 'ShortMaker-Setup.exe';
   const estMac = /Mac/.test(navigator.platform || navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent);
-  const mo = (n) => (n / 1048576).toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' Mo';
-  const dateFr = (d) => new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const LANGUE = (document.documentElement.lang || 'fr').slice(0, 2);
+  const LOC = { en: 'en-US', es: 'es-ES', de: 'de-DE' }[LANGUE] || 'fr-FR';            // 1.0.1 : site en plusieurs langues
+  const mo = (n) => (n / 1048576).toLocaleString(LOC, { maximumFractionDigits: 0 }) + (LANGUE === 'fr' ? ' Mo' : ' MB');
+  const dateFr = (d) => new Date(d).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' });
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const texte = (lien, t) => { const s = lien.querySelector('span'); if (s) s.textContent = t; else lien.textContent = t; };
   function activer(lien, href, t, dl) { lien.href = href; texte(lien, t); lien.removeAttribute('aria-disabled'); if (dl !== false) lien.setAttribute('download', ''); else lien.removeAttribute('download'); }

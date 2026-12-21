@@ -31,7 +31,24 @@
       </article>`;
     }).join('') : `<div class="carte msg-vide">${tous.length ? 'Aucun message dans ce filtre.' : 'Aucun message pour le moment.'}</div>`;
   };
+  /* 1.0.1 : notes des Shorts envoyées par l'application (avec l'accord des personnes) */
+  const chargerNotes = async () => {
+    const z = $('#msg-notes-corps'); if (!z || !C.listerNotes) return;
+    let notes;
+    try { notes = await C.listerNotes(); }
+    catch (e) { z.innerHTML = `<p class="petit">${e && e.code === 'permission-denied' ? 'Pas encore accessible : publie les nouvelles règles de sécurité dans Firebase.' : 'Impossible de charger les notes pour le moment.'}</p>`; return; }
+    const parCle = new Map(); notes.forEach((n) => { if (!parCle.has(n.cle)) parCle.set(n.cle, n); });   // la plus récente (liste triée par date)
+    const l = [...parCle.values()].filter((n) => ['bon', 'moyen', 'nul'].includes(n.note));
+    if (!l.length) { z.innerHTML = '<p class="petit">Aucune note reçue pour le moment.</p>'; return; }
+    const bloc = (x) => { const c = { bon: 0, moyen: 0, nul: 0 }; x.forEach((n) => c[n.note]++); return { n: x.length, ...c, score: Math.round((c.bon + 0.5 * c.moyen) / x.length * 100) }; };
+    const grouper = (cle) => { const g = {}; l.forEach((n) => { const k = n[cle] || '?'; (g[k] = g[k] || []).push(n); }); return Object.entries(g).map(([k, x]) => [k, bloc(x)]).sort((a, b) => b[1].n - a[1].n); };
+    const t = bloc(l);
+    const tableau = (titre, lignes) => `<table class="msg-tab"><thead><tr><th>${titre}</th><th>Notes</th><th>👍 Bon</th><th>😐 Moyen</th><th>👎 À jeter</th><th>Score</th></tr></thead><tbody>${lignes.map(([k, b]) => `<tr><td>${esc(k)}</td><td>${b.n}</td><td>${b.bon}</td><td>${b.moyen}</td><td>${b.nul}</td><td><b>${b.score} %</b></td></tr>`).join('')}</tbody></table>`;
+    z.innerHTML = `<div class="msg-chiffres"><div><b>${t.n}</b><span>Shorts notés</span></div><div><b>${t.score} %</b><span>score de l'IA</span></div><div><b>${t.bon}</b><span>👍 Bon</span></div><div><b>${t.moyen}</b><span>😐 Moyen</span></div><div><b>${t.nul}</b><span>👎 À jeter</span></div></div>
+      <p class="petit">Score = (Bon + la moitié des Moyen) ÷ nombre de Shorts notés.</p>${tableau('Version', grouper('version'))}${tableau('Méthode', grouper('methode'))}`;
+  };
   const charger = async () => {
+    chargerNotes();
     dire('Chargement…');
     try { tous = await C.lister(200); dire(''); rendre(); }
     catch (e) { dire(e && e.code === 'permission-denied' ? 'La base refuse la lecture : vérifie que les nouvelles règles de sécurité sont publiées dans Firebase.' : 'Impossible de charger les messages. Réessaie dans un instant.', 'ko'); }
