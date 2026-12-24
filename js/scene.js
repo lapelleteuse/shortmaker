@@ -7,7 +7,7 @@
   const SM = window.SM = window.SM || {};
   const BOUCLE = 24;                      // la conversation dure 24 s puis recommence
   // [debut, fin, qui, texte] — qui : "A", "B" ou "AB"
-  const REPLIQUES = [
+  const REPLIQUES_FR = [
     [0.2, 2.4, 'A', 'Le plus important dans une vidéo,'],
     [2.4, 4.6, 'A', "c'est les 3 premières secondes."],
     [4.9, 6.2, 'B', 'Ah ouais ? Pourquoi ?'],
@@ -19,7 +19,14 @@
     [15.4, 17.4, 'B', 'Et tout le reste, on le coupe ?'],
     [17.6, 20.4, 'A', "Non : on garde le meilleur, dans l'ordre."],
   ];
-  const FORTS = new Set(['IMPORTANT', '3', 'ACCROCHE', 'MEILLEUR', 'EXACTEMENT', 'DÉCIDENT']);
+  const PAR_LANGUE = {
+    en: [['The most important part of a video', 'is the first 3 seconds.', 'Oh yeah? Why?', "Because that's when people", 'decide to stay or to leave.', 'So you need a real hook.', '(laughs)', 'Exactly!', 'And the rest, we cut it?', 'No: we keep the best, in order.'], 'IMPORTANT 3 HOOK BEST EXACTLY DECIDE'],
+    es: [['Lo más importante en un vídeo', 'son los 3 primeros segundos.', '¿Ah, sí? ¿Por qué?', 'Porque ahí es cuando la gente', 'decide quedarse o irse.', 'Entonces hace falta un buen gancho.', '(risas)', '¡Exacto!', '¿Y todo lo demás, lo cortamos?', 'No: guardamos lo mejor, en orden.'], 'IMPORTANTE 3 GANCHO MEJOR EXACTO DECIDE'],
+    de: [['Das Wichtigste an einem Video', 'sind die ersten 3 Sekunden.', 'Ach ja? Warum?', 'Weil die Leute genau dann', 'entscheiden, ob sie bleiben.', 'Also braucht es einen echten Aufhänger.', '(Lachen)', 'Genau!', 'Und den Rest schneiden wir weg?', 'Nein: Wir behalten das Beste, der Reihe nach.'], 'WICHTIGSTE 3 AUFHÄNGER BESTE GENAU ENTSCHEIDEN'],
+  };
+  const LG = PAR_LANGUE[(document.documentElement.lang || 'fr').slice(0, 2)];
+  const REPLIQUES = LG ? REPLIQUES_FR.map((r, i) => [r[0], r[1], r[2], LG[0][i]]) : REPLIQUES_FR;
+  const FORTS = new Set(LG ? LG[1].split(' ') : ['IMPORTANT', '3', 'ACCROCHE', 'MEILLEUR', 'EXACTEMENT', 'DÉCIDENT']);
   const MOTS = [];
   REPLIQUES.forEach(([a, b, qui, txt], k) => {
     const ms = txt.split(' '), d = (b - a) / ms.length;

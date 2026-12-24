@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>(function(){var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])[0].slice(0,2).toLowerCase();if(/^(fr|en|es|de)$/.test(l)){var h=document.documentElement,m=document.createElement("meta");h.setAttribute("translate","no");h.classList.add("notranslate");m.name="google";m.content="notranslate";document.head.appendChild(m)}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kontakt — ShortMaker</title>
 <meta name="description" content="Melde ein Problem oder schlage eine Idee mit deinem ShortMaker-Konto vor oder schreib dem Team.">
@@ -22,13 +23,13 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../css/site.css?v=25">
-<script src="../js/i18n/de.js?v=25"></script>
-<script src="../js/traduction.js?v=25"></script>
-<script src="../config.js?v=25" defer></script>
-<script src="../js/commun.js?v=25" defer></script>
-<script src="../js/compte-firebase.js?v=25" defer></script>
-<script src="../js/contact.js?v=25" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=27">
+<script src="../js/i18n/de.js?v=27"></script>
+<script src="../js/traduction.js?v=27"></script>
+<script src="../config.js?v=27" defer></script>
+<script src="../js/commun.js?v=27" defer></script>
+<script src="../js/compte-firebase.js?v=27" defer></script>
+<script src="../js/contact.js?v=27" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Zum Inhalt springen</a>
@@ -91,7 +92,7 @@
       <div data-pour="bug">
         <label class="champ"><span>Was ist passiert <b>*</b></span>
           <textarea name="probleme" rows="4" maxlength="4000" placeholder="Z. B.: Beim Klick auf „Dieses Video erstellen“ stoppt die Erstellung bei 40 %."></textarea></label>
-        <label class="champ"><span>Wie man es reproduziert <i>optional</i></span>
+        <label class="champ"><span>So lässt es sich nachstellen <i>optional</i></span>
           <textarea name="etapes" rows="3" maxlength="3000" placeholder="1. Ich öffne ein 20-minütiges Video 2. Ich wähle 3 Shorts 3. …"></textarea></label>
         <div class="champs-2">
           <label class="champ"><span>System</span>
@@ -104,12 +105,12 @@
       <div data-pour="idee" hidden>
         <label class="champ"><span>Deine Idee <b>*</b></span>
           <textarea name="idee" rows="4" maxlength="4000" placeholder="Z. B.: die Farbe des Untertitel-Umrisses wählen können."></textarea></label>
-        <label class="champ"><span>Warum es nützlich wäre <i>optional</i></span>
+        <label class="champ"><span>Warum das nützlich wäre <i>optional</i></span>
           <textarea name="utilite" rows="3" maxlength="3000" placeholder="Was es für dich ändern würde."></textarea></label>
       </div>
 
       <div class="pj">
-        <div class="champ"><span>Screenshots <i>optional, maximal 3 Bilder</i></span>
+        <div class="champ"><span>Screenshots <i>optional, höchstens 3 Bilder</i></span>
           <label class="pj-zone" id="pj-zone" for="pj-images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span><b>Bilder hinzufügen</b><small>Klicke, ziehe sie hierher oder füge einen Screenshot mit Strg + V ein. Sie werden automatisch verkleinert.</small></span></label>
           <input type="file" id="pj-images" accept="image/png,image/jpeg,image/webp,image/gif" multiple class="pj-fichier">
           <div class="pj-liste" id="pj-liste"></div>
@@ -120,15 +121,15 @@
           <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Wie sende ich einen Screenshot oder ein Video?</summary>
           <div class="pj-aide-corps">
             <div><h4>Ein Screenshot</h4>
-              <p>Drücke <kbd>Windows</kbd> + <kbd>Umschalt</kbd> + <kbd>S</kbd>, wähle den Bereich, komm hierher zurück und drücke <kbd>Ctrl</kbd> + <kbd>V</kbd> : Das Bild wird automatisch hinzugefügt. Auf dem Mac: <kbd>Cmd</kbd> + <kbd>Umschalt</kbd> + <kbd>4</kbd>.</p></div>
+              <p>Drücke <kbd>Windows</kbd> + <kbd>Umschalt</kbd> + <kbd>S</kbd>, wähle den Bereich, komm hierher zurück und drücke <kbd>Strg</kbd> + <kbd>V</kbd>: Das Bild wird von selbst eingefügt. Auf dem Mac: <kbd>Cmd</kbd> + <kbd>Umschalt</kbd> + <kbd>4</kbd>.</p></div>
             <div><h4>Bildschirm aufnehmen</h4>
               <p>Windows 11: <kbd>Windows</kbd> + <kbd>Umschalt</kbd> + <kbd>R</kbd> (Snipping Tool). Windows 10: <kbd>Windows</kbd> + <kbd>Alt</kbd> + <kbd>R</kbd> (Xbox Game Bar). Mac: <kbd>Cmd</kbd> + <kbd>Umschalt</kbd> + <kbd>5</kbd>.</p></div>
             <div><h4>Video senden</h4>
               <p>Ein Video ist zu groß für dieses Formular: Lade es online hoch und füge dann seinen Link bei „Link zu einem Video“ ein.</p>
               <ul>
-                <li><b>YouTube</b> : Erstellen › Video hochladen, wähle die Sichtbarkeit <i>Nicht gelistet</i> (nur Personen mit dem Link können es sehen) und kopiere dann den Link.</li>
-                <li><b>Google Drive</b> : Lade das Video hoch, Rechtsklick › Freigeben › <i>Jeder mit dem Link</i>, dann Link kopieren.</li>
-                <li><b>WeTransfer</b> : Füge auf wetransfer.com das Video hinzu, wähle <i>Link erhalten</i>, dann kopiere ihn.</li>
+                <li><b>YouTube</b>: Erstellen › Video hochladen, Sichtbarkeit <i>Nicht gelistet</i> wählen (nur Personen mit dem Link sehen es), dann den Link kopieren.</li>
+                <li><b>Google Drive</b>: Video hochladen, Rechtsklick › Freigeben › <i>Jeder, der über den Link verfügt</i>, dann Link kopieren.</li>
+                <li><b>WeTransfer</b>: auf wetransfer.com das Video hinzufügen, <i>Link erhalten</i> wählen und den Link kopieren.</li>
               </ul></div>
           </div>
         </details>
@@ -141,11 +142,10 @@
         <button class="btn" type="submit" id="form-envoyer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 21.7a.5.5 0 0 0 .9-.1l6.6-19.1a.5.5 0 0 0-.6-.6L2.4 8.6a.5.5 0 0 0-.1.9l7.9 3.3a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-10.9 10.9"/></svg><span>Senden</span></button>
         <p class="form-etat" id="form-etat" role="status" aria-live="polite"></p>
       </div>
-      <p class="petit form-note">Deine Nachricht wird mit deinem Konto gespeichert, und eine Kopie geht per E-Mail an das Team (über Web3Forms). Details auf der Seite <a href="confidentialite.html">Datenschutz</a>.
-        <span id="form-github"></span></p>
+      <p class="petit form-note">Deine Nachricht wird mit deinem Konto gespeichert, und das Team bekommt eine Kopie per E-Mail (über Web3Forms). Details auf der Seite <a href="confidentialite.html">Datenschutz</a>. <span id="form-github"></span></p>
     </form>
 
-    <p class="centre petit" style="margin-top:30px">Wirf vor dem Schreiben einen Blick auf die <a href="faq.html">häufigen Fragen</a> : Die Antwort steht vielleicht schon dort.</p>
+    <p class="centre petit" style="margin-top:30px">Schau vor dem Schreiben in die <a href="faq.html">häufigen Fragen</a>: Vielleicht steht die Antwort schon dort.</p>
   </div>
 </section>
 

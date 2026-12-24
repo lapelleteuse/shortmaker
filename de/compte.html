@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>(function(){var l=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""])[0].slice(0,2).toLowerCase();if(/^(fr|en|es|de)$/.test(l)){var h=document.documentElement,m=document.createElement("meta");h.setAttribute("translate","no");h.classList.add("notranslate");m.name="google";m.content="notranslate";document.head.appendChild(m)}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mein Konto — ShortMaker</title>
 <meta name="robots" content="noindex, nofollow">
@@ -18,13 +19,13 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../css/site.css?v=25">
-<script src="../js/i18n/de.js?v=25"></script>
-<script src="../js/traduction.js?v=25"></script>
-<script src="../config.js?v=25" defer></script>
-<script src="../js/commun.js?v=25" defer></script>
-<script src="../js/compte-firebase.js?v=25" defer></script>
-<script src="../js/compte.js?v=25" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=27">
+<script src="../js/i18n/de.js?v=27"></script>
+<script src="../js/traduction.js?v=27"></script>
+<script src="../config.js?v=27" defer></script>
+<script src="../js/commun.js?v=27" defer></script>
+<script src="../js/compte-firebase.js?v=27" defer></script>
+<script src="../js/compte.js?v=27" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Zum Inhalt springen</a>
@@ -41,7 +42,7 @@
   <div class="conteneur">
     <nav class="fil" aria-label="Brotkrumennavigation"><a href="index.html">Start</a><span>/</span><span>Mein Konto</span></nav>
     <span class="etiquette">Mein Konto</span>
-    <h1 class="mots" id="compte-titre">Dein Konto <span class="degrade">ShortMaker</span></h1>
+    <h1 class="mots" id="compte-titre">Dein <span class="degrade">ShortMaker</span>-Konto</h1>
     <p class="chapo" data-revele id="compte-chapo">Mit einem kostenlosen Konto kannst du ein Problem melden oder eine Idee vorschlagen. Die Software selbst nutzt du ohne Konto.</p>
   </div>
 </section>
@@ -60,15 +61,15 @@
         <button class="btn btn-fantome btn-google" type="button" id="btn-google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#4285F4" stroke="none" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" stroke="none" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" stroke="none" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" stroke="none" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15A10.96 10.96 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg><span>Weiter mit Google</span></button>
         <div class="separateur"><span>oder mit deiner E-Mail</span></div>
         <form id="form-compte" novalidate>
-          <label class="champ" data-pour-onglet="inscription" hidden><span>Dein Vorname oder Spitzname <i>optional</i></span>
+          <label class="champ" data-pour-onglet="inscription" hidden><span>Dein Vorname oder Nickname <i>optional</i></span>
             <input name="nom" maxlength="60" autocomplete="nickname"></label>
           <label class="champ"><span>E-Mail-Adresse</span>
             <input name="email" type="email" maxlength="200" autocomplete="email" required></label>
-          <label class="champ"><span>Passwort <i data-pour-onglet="inscription" hidden>Mindestens 8 Zeichen</i></span>
+          <label class="champ"><span>Passwort <i data-pour-onglet="inscription" hidden>mindestens 8 Zeichen</i></span>
             <input name="mdp" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
           <button class="btn" type="submit" id="btn-compte"><span>Anmelden</span></button>
           <button class="lien-discret" type="button" id="btn-oubli" data-pour-onglet="connexion">Passwort vergessen?</button>
-          <p class="petit form-note" data-pour-onglet="inscription" hidden>Mit dem Erstellen eines Kontos stimmst du zu, dass deine E-Mail-Adresse gespeichert wird, um dich anzumelden und dir zu antworten. Details auf der Seite <a href="confidentialite.html">Datenschutz</a>.</p>
+          <p class="petit form-note" data-pour-onglet="inscription" hidden>Mit einem Konto stimmst du zu, dass deine E-Mail-Adresse gespeichert wird, damit du dich anmelden kannst und wir dir antworten können. Details auf der Seite <a href="confidentialite.html">Datenschutz</a>.</p>
         </form>
       </div>
 

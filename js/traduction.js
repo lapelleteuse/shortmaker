@@ -121,6 +121,7 @@
       racineEl.querySelectorAll('textarea[placeholder],textarea[title]').forEach(attributs);
     }
     const obs = new MutationObserver((recs) => {
+      if (/\btranslated-(ltr|rtl)\b/.test(doc.documentElement.className)) { obs.disconnect(); return; }
       for (const r of recs) {
         if (r.type === 'characterData') noeudTexte(r.target);
         else if (r.type === 'attributes') { if (r.target.nodeType === 1) attributs(r.target); }

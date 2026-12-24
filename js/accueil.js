@@ -105,11 +105,11 @@
     S.REPLIQUES.forEach(([a, b, qui, txt], k) => {
       const gap = S.SILENCES.find(([x]) => Math.abs(x - (k ? S.REPLIQUES[k - 1][1] : 0)) < 0.05 && x > 0);
       if (gap) items.push({ silence: true, a: gap[0], b: gap[1] });
-      items.push({ a, b, qui, txt, fort: /important|3 premières|accroche|meilleur/i.test(txt) });
+      items.push({ a, b, qui, txt, fort: [0, 1, 5, 9].includes(k) });
     });
     const mmss = (s) => '0:' + String(Math.floor(s)).padStart(2, '0');
     lignes.innerHTML = items.map((it) => it.silence
-      ? `<li class="silence"><span class="t">${mmss(it.a)}</span><span></span><span>silence · ${(it.b - it.a).toFixed(1).replace('.', ',')} s</span><span class="s">coupé</span></li>`
+      ? `<li class="silence"><span class="t">${mmss(it.a)}</span><span></span><span>silence · ${(it.b - it.a).toFixed(1).replace('.', (document.documentElement.lang || 'fr') === 'en' ? '.' : ',')} s</span><span class="s">coupé</span></li>`
       : `<li${it.fort ? ' data-fort' : ''}><span class="t">${mmss(it.a)}</span><span class="v" style="background:${it.qui === 'B' ? '#5b8cff' : it.qui === 'AB' ? '#c4b5fd' : '#ff8a6b'}">${it.qui === 'AB' ? '★' : it.qui === 'A' ? '1' : '2'}</span><span>${it.txt}</span><span class="s">${it.fort ? 'fort' : 'ok'}</span></li>`).join('');
     const lis = $$('li', lignes), sec = $('#comprendre'), sujets = $$('#sujets span');
     let dernier = -1;

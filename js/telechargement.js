@@ -61,6 +61,10 @@
     (estMac && (macArm || macX64) ? $('#dl-mac') : $('#dl-win')).classList.add('recommande');
     $('#notes-version').textContent = v;
     $('#notes-contenu').innerHTML = notesHtml(rel.body) || '<p>Pas de notes pour cette version.</p>';
+    if (LANGUE !== 'fr') {                                                  // notes écrites en français sur GitHub : version traduite du site
+      $('#notes-contenu').setAttribute('data-notr', '');
+      fetch(`../js/i18n/notes_${LANGUE}.json`).then((r) => r.json()).then((n) => { if (n[v]) $('#notes-contenu').innerHTML = notesHtml(n[v]); }).catch(() => {});
+    }
   }).catch(() => {
     // API indisponible (limite de requêtes, réseau) : le bouton Windows garde l'adresse directe ; rien n'est inventé
     activer(mac, page, 'Voir tous les téléchargements', false);
