@@ -23,15 +23,29 @@
     en: [['The most important part of a video', 'is the first 3 seconds.', 'Oh yeah? Why?', "Because that's when people", 'decide to stay or to leave.', 'So you need a real hook.', '(laughs)', 'Exactly!', 'And the rest, we cut it?', 'No: we keep the best, in order.'], 'IMPORTANT 3 HOOK BEST EXACTLY DECIDE'],
     es: [['Lo más importante en un vídeo', 'son los 3 primeros segundos.', '¿Ah, sí? ¿Por qué?', 'Porque ahí es cuando la gente', 'decide quedarse o irse.', 'Entonces hace falta un buen gancho.', '(risas)', '¡Exacto!', '¿Y todo lo demás, lo cortamos?', 'No: guardamos lo mejor, en orden.'], 'IMPORTANTE 3 GANCHO MEJOR EXACTO DECIDE'],
     de: [['Das Wichtigste an einem Video', 'sind die ersten 3 Sekunden.', 'Ach ja? Warum?', 'Weil die Leute genau dann', 'entscheiden, ob sie bleiben.', 'Also braucht es einen echten Aufhänger.', '(Lachen)', 'Genau!', 'Und den Rest schneiden wir weg?', 'Nein: Wir behalten das Beste, der Reihe nach.'], 'WICHTIGSTE 3 AUFHÄNGER BESTE GENAU ENTSCHEIDEN'],
+    it: [['La cosa più importante in un video', 'sono i primi 3 secondi.', 'Ah sì? Perché?', 'Perché è lì che la gente', 'decide se restare o andarsene.', 'Quindi serve un vero gancio.', '(risate)', 'Esatto!', 'E tutto il resto lo tagliamo?', 'No: teniamo il meglio, in ordine.'], 'IMPORTANTE 3 GANCIO MEGLIO ESATTO DECIDE'],
+    pt: [['O mais importante num vídeo', 'são os 3 primeiros segundos.', 'Ah é? Por quê?', 'Porque é aí que as pessoas', 'decidem ficar ou sair.', 'Então precisa de um bom gancho.', '(risos)', 'Exatamente!', 'E o resto, a gente corta?', 'Não: guardamos o melhor, em ordem.'], 'IMPORTANTE 3 GANCHO MELHOR EXATAMENTE DECIDEM'],
   };
   const LG = PAR_LANGUE[(document.documentElement.lang || 'fr').slice(0, 2)];
   const REPLIQUES = LG ? REPLIQUES_FR.map((r, i) => [r[0], r[1], r[2], LG[0][i]]) : REPLIQUES_FR;
-  const FORTS = new Set(LG ? LG[1].split(' ') : ['IMPORTANT', '3', 'ACCROCHE', 'MEILLEUR', 'EXACTEMENT', 'DÉCIDENT']);
+  const FORTS_FR = ['IMPORTANT', '3', 'ACCROCHE', 'MEILLEUR', 'EXACTEMENT', 'DÉCIDENT'];
+  const FORTS = new Set(LG ? LG[1].split(' ') : FORTS_FR);
   const MOTS = [];
   REPLIQUES.forEach(([a, b, qui, txt], k) => {
     const ms = txt.split(' '), d = (b - a) / ms.length;
     ms.forEach((m, i) => MOTS.push({ s: a + i * d, e: a + (i + 1) * d, t: m, k, qui }));
   });
+  // les mêmes phrases, aux mêmes instants, dans une autre langue (réglage « Langue des sous-titres » de la démonstration)
+  const AUTRES = {};
+  function langueDemo(l) {
+    if (!l || (l !== 'fr' && !PAR_LANGUE[l])) return { mots: MOTS, forts: FORTS };
+    if (!AUTRES[l]) {
+      const p = PAR_LANGUE[l], mots = [];
+      REPLIQUES_FR.forEach(([a, b, qui, fr], k) => { const ms = (p ? p[0][k] : fr).split(' '), d = (b - a) / ms.length; ms.forEach((m, i) => mots.push({ s: a + i * d, e: a + (i + 1) * d, t: m, k, qui })); });
+      AUTRES[l] = { mots, forts: new Set(p ? p[1].split(' ') : FORTS_FR) };
+    }
+    return AUTRES[l];
+  }
   const SILENCES = [[0, 0.2], [4.6, 4.9], [6.2, 6.5], [10.6, 10.9], [15.0, 15.4], [17.4, 17.6], [20.4, 24]];
   // personnes : position dans l'image 16:9 (0..1), couleurs
   const GENS = {
@@ -64,9 +78,9 @@
   function enSilence(t) { t = mod(t); return SILENCES.some(([a, b]) => t >= a && t < b); }
 
   // sous-titre affiché à l'instant t : groupe de 2 à 4 mots de la même réplique, mot actif
-  function sousTitre(t, parGroupe) {
+  function sousTitre(t, parGroupe, l) {
     t = mod(t); parGroupe = parGroupe || 3;
-    const i = MOTS.findIndex((m) => t >= m.s && t < m.e + 0.25);
+    const MOTS = langueDemo(l).mots, i = MOTS.findIndex((m) => t >= m.s && t < m.e + 0.25);
     if (i < 0) return null;
     const k = MOTS[i].k, rep = MOTS.filter((m) => m.k === k), j = rep.indexOf(MOTS[i]);
     const g0 = Math.floor(j / parGroupe) * parGroupe;
@@ -74,7 +88,7 @@
     return { mots: groupe.map((m) => m.t), actif: Math.min(j - g0, groupe.length - 1), qui: MOTS[i].qui };
   }
   const propre = (m) => m.toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
-  const estFort = (m) => FORTS.has(propre(m));
+  const estFort = (m, l) => langueDemo(l).forts.has(propre(m));
 
   // ---------------------------------------------------------------- dessin
   const rnd = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
@@ -193,7 +207,7 @@
         c.shadowColor = 'rgba(0,0,0,0.55)'; c.shadowBlur = taille * 0.18; c.shadowOffsetY = taille * 0.05;
         c.lineWidth = Math.max(2, taille * 0.11); c.strokeStyle = '#000'; c.strokeText(mots[i], x, y);
         c.shadowColor = 'transparent';
-        c.fillStyle = !actif && style.forts && estFort(mots[i]) ? '#FFD60A' : style.texte; c.fillText(mots[i], x, y);
+        c.fillStyle = !actif && style.forts && estFort(mots[i], style.langue) ? '#FFD60A' : style.texte; c.fillText(mots[i], x, y);
         x += larg[i] + esp;
       }
     });
@@ -222,7 +236,7 @@
       const cy = Math.max(h / 2, Math.min(540 - h / 2, 270 + (o.dy || 0) * 540));
       c.drawImage(src, cx - w / 2, cy - h / 2, w, h, 0, 0, W, H);
     }
-    if (o.sousTitres !== false) dessinerSousTitre(c, W, H, sousTitre(t, o.parGroupe), o.style);
+    if (o.sousTitres !== false) dessinerSousTitre(c, W, H, sousTitre(t, o.parGroupe, o.style && o.style.langue), o.style);
   }
 
   // forme d'onde de la conversation (pour les frises)

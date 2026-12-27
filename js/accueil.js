@@ -223,6 +223,9 @@
     $('#st-couleurs').innerHTML = COULEURS.map((c, i) => `<button type="button" style="--c:${c}" aria-label="Couleur ${c}" aria-pressed="${i === 0}" data-c="${c}"></button>`).join('');
     $('#st-couleurs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; st.couleur = b.dataset.c; $$('#st-couleurs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
     $('#st-police').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; [st.police, st.poids] = POLICES[b.dataset.p]; $$('#st-police button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
+    const LANGUES_ST = $$('#st-langue button'), choisirLangue = (l) => { st.langue = l; LANGUES_ST.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.l === l))); };
+    const ici = (document.documentElement.lang || 'fr').slice(0, 2); choisirLangue(LANGUES_ST.some((x) => x.dataset.l === ici) ? ici : 'fr');
+    $('#st-langue').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choisirLangue(b.dataset.l); });
     $('#st-pos').addEventListener('input', (e) => { st.position = e.target.value / 100; });
     $('#st-mots').addEventListener('input', (e) => { parGroupe = +e.target.value; });
     $('#st-forts').addEventListener('change', (e) => { st.forts = e.target.checked; });

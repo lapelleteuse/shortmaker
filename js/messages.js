@@ -32,6 +32,19 @@
     }).join('') : `<div class="carte msg-vide">${tous.length ? 'Aucun message dans ce filtre.' : 'Aucun message pour le moment.'}</div>`;
   };
   /* 1.0.1 : notes des Shorts envoyées par l'application (avec l'accord des personnes) */
+  const RAISONS = { drole: '😂 Drôle', touchant: 'Touchant', fort: '🔥 Moment fort', debut_bon: 'Bon début', clair: 'On comprend tout', fin_bonne: 'Bonne fin', cadrage_bon: 'Bon cadrage', montage_bon: 'Bon montage',
+    ennuyeux: '😴 Pas intéressant', debut_mauvais: 'Mauvais début', confus: 'On ne comprend pas', coupe: 'Coupé au mauvais moment', long: 'Trop long', court: 'Trop court', cadrage_mauvais: 'Mauvais cadrage', textes_faux: 'Erreurs dans les sous-titres', montage_mauvais: 'Montage à revoir' };
+  const EMOJI = { bon: '👍', moyen: '😐', nul: '👎' };
+  /* 1.1.1 : pourquoi les Shorts plaisent ou non */
+  const avisHtml = (l) => {
+    const raisons = (n) => String(n.raisons || '').split(',').filter((k) => Object.hasOwn(RAISONS, k));
+    const compte = {}; l.forEach((n) => raisons(n).forEach((k) => { compte[k] = (compte[k] || 0) + 1; }));
+    const lignes = Object.entries(compte).sort((a, b) => b[1] - a[1]);
+    const mots = l.filter((n) => typeof n.commentaire === 'string' && n.commentaire.trim()).slice(0, 50);
+    if (!lignes.length && !mots.length) return '';
+    return `${lignes.length ? `<table class="msg-tab"><thead><tr><th>Pourquoi</th><th>Nombre de fois</th></tr></thead><tbody>${lignes.map(([k, n]) => `<tr><td>${RAISONS[k]}</td><td>${n}</td></tr>`).join('')}</tbody></table>` : ''}
+      ${mots.length ? `<table class="msg-tab"><thead><tr><th>Derniers commentaires</th><th>Date</th><th>Version</th></tr></thead><tbody>${mots.map((n) => `<tr><td>${EMOJI[n.note]} ${esc(n.commentaire)}${raisons(n).length ? `<br><small>${raisons(n).map((k) => RAISONS[k]).join(' · ')}</small>` : ''}</td><td>${n.date ? n.date.toLocaleDateString('fr-FR') : ''}</td><td>${esc(n.version || '')}</td></tr>`).join('')}</tbody></table>` : ''}`;
+  };
   const chargerNotes = async () => {
     const z = $('#msg-notes-corps'); if (!z || !C.listerNotes) return;
     let notes;
@@ -45,7 +58,7 @@
     const t = bloc(l);
     const tableau = (titre, lignes) => `<table class="msg-tab"><thead><tr><th>${titre}</th><th>Notes</th><th>👍 Bon</th><th>😐 Moyen</th><th>👎 À jeter</th><th>Score</th></tr></thead><tbody>${lignes.map(([k, b]) => `<tr><td>${esc(k)}</td><td>${b.n}</td><td>${b.bon}</td><td>${b.moyen}</td><td>${b.nul}</td><td><b>${b.score} %</b></td></tr>`).join('')}</tbody></table>`;
     z.innerHTML = `<div class="msg-chiffres"><div><b>${t.n}</b><span>Shorts notés</span></div><div><b>${t.score} %</b><span>score de l'IA</span></div><div><b>${t.bon}</b><span>👍 Bon</span></div><div><b>${t.moyen}</b><span>😐 Moyen</span></div><div><b>${t.nul}</b><span>👎 À jeter</span></div></div>
-      <p class="petit">Score = (Bon + la moitié des Moyen) ÷ nombre de Shorts notés.</p>${tableau('Version', grouper('version'))}${tableau('Méthode', grouper('methode'))}`;
+      <p class="petit">Score = (Bon + la moitié des Moyen) ÷ nombre de Shorts notés.</p>${tableau('Version', grouper('version'))}${tableau('Méthode', grouper('methode'))}${avisHtml(l)}`;
   };
   const charger = async () => {
     chargerNotes();
