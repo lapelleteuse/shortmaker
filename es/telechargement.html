@@ -23,12 +23,12 @@
 <meta name="theme-color" content="#05070f">
 <link rel="icon" href="../img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../css/site.css?v=29">
-<script src="../js/i18n/es.js?v=29"></script>
-<script src="../js/traduction.js?v=29"></script>
-<script src="../config.js?v=29" defer></script>
-<script src="../js/commun.js?v=29" defer></script>
-<script src="../js/telechargement.js?v=29" defer></script>
+<link rel="stylesheet" href="../css/site.css?v=31">
+<script src="../js/i18n/es.js?v=31"></script>
+<script src="../js/traduction.js?v=31"></script>
+<script src="../config.js?v=31" defer></script>
+<script src="../js/commun.js?v=31" defer></script>
+<script src="../js/telechargement.js?v=31" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Ir al contenido</a>
@@ -64,6 +64,44 @@
         <p class="dl-meta" id="meta-mac">&nbsp;</p>
       </article>
     </div>
+
+    <article class="carte bloque" id="bloque" data-revele>
+      <span class="etiquette">Durante la descarga</span>
+      <h2>¿Tu navegador bloquea el archivo? <span class="degrade">No te preocupes.</span></h2>
+      <p class="bl-intro">Este mensaje no significa que se haya encontrado un virus. Los navegadores y Windows desconfían de cualquier archivo todavía poco descargado, sobre todo si la aplicación no tiene una firma de pago. ShortMaker es gratuito y reciente: es su caso.</p>
+      <p class="bl-preuve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>El 31 de diciembre de 2026 analizamos el instalador con Microsoft Defender, el antivirus de Windows, actualizado: no se encontró ninguna amenaza.</span></p>
+      <div class="bl-deux">
+        <div class="bl-nav">
+          <h3>Con Google Chrome</h3>
+          <div class="bl-fen" aria-hidden="true"><b>ShortMaker-Setup.exe</b><span>Descarga sospechosa bloqueada</span><i>Descargar archivo sospechoso</i></div>
+          <ol class="eb-etapes">
+            <li><b>1</b><span>Haz clic en la flecha de descargas, arriba a la derecha.</span></li>
+            <li><b>2</b><span>Haz clic en <i>ShortMaker-Setup.exe</i>.</span></li>
+            <li><b>3</b><span>Elige <i>Descargar archivo sospechoso</i> o <i>Conservar</i>, según tu versión de Chrome.</span></li>
+          </ol>
+        </div>
+        <div class="bl-nav">
+          <h3>Con Microsoft Edge</h3>
+          <div class="bl-fen" aria-hidden="true"><b>ShortMaker-Setup.exe</b><span>no se descarga habitualmente</span><i>Conservar de todos modos</i></div>
+          <ol class="eb-etapes">
+            <li><b>1</b><span>En la lista de descargas, haz clic en los tres puntos <i>…</i> junto al archivo.</span></li>
+            <li><b>2</b><span>Haz clic en <i>Conservar</i>.</span></li>
+            <li><b>3</b><span>Haz clic en <i>Mostrar más</i> y luego en <i>Conservar de todos modos</i>.</span></li>
+          </ol>
+        </div>
+      </div>
+      <p class="petit">¿Ya no ves la lista? Pulsa Ctrl + J. Después abre el archivo: si Windows muestra una pantalla azul, lo que sigue está justo debajo.</p>
+      <details class="bl-plus">
+        <summary>Windows 11 habla del «Control inteligente de aplicaciones»</summary>
+        <div><p>Esta protección de Windows 11 rechaza las aplicaciones sin firma de pago y no tiene botón para continuar. ShortMaker no puede funcionar mientras esté activada.</p>
+        <p>Se ajusta en Seguridad de Windows › Control de aplicaciones y navegador. Desactivarla reduce la protección de todo tu ordenador: tú decides, y no estás obligado a hacerlo por ShortMaker.</p></div>
+      </details>
+      <details class="bl-plus">
+        <summary>Mi antivirus anuncia un virus o una amenaza, con un nombre</summary>
+        <div><p>En ese caso, no lo fuerces ni desactives tu antivirus. Borra el archivo y descárgalo de nuevo desde esta página, nunca desde otro sitio.</p>
+        <p>Si el mensaje vuelve a aparecer, <a href="contact.html#probleme">envíanos una captura</a> con el nombre de la amenaza y el de tu antivirus. Lo comprobaremos y, si es un error, lo comunicaremos a su editor.</p></div>
+      </details>
+    </article>
 
     <article class="carte ecran-bleu" id="ecran-bleu" data-revele>
       <div class="eb-texte">
@@ -108,6 +146,7 @@
         <h3>Instalación</h3>
         <ol style="margin:12px 0 0;padding-left:20px;color:var(--doux)">
           <li>Descarga el instalador y ábrelo: se instala en un clic.</li>
+          <li>Si tu navegador bloquea el archivo, <a href="#bloque">esto es lo que debes hacer</a>.</li>
           <li>Si Windows muestra «Windows protegió su PC», haz clic en <i>Más información</i> y luego en <i>Ejecutar de todas formas</i> (<a href="#ecran-bleu">ver en imágenes</a>).</li>
           <li>Se crea un acceso directo en el Escritorio y en el menú Inicio.</li>
           <li>En el primer inicio, ShortMaker instala sus componentes de análisis (una sola vez).</li>

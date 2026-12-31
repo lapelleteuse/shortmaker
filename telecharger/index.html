@@ -27,7 +27,7 @@
 </main>
 <script src="../config.js"></script>
 <script>
-  // Adresse courte « tondomaine/telecharger » : lance le téléchargement de la dernière version publiée.
+  // Adresse courte « tondomaine/telecharger » : ouvre la page Téléchargement, avec la fenêtre qui explique puis télécharge.
   (function () {
     var cfg = window.SHORTMAKER_SITE || {};
     if (!cfg.depot) {
@@ -35,10 +35,8 @@
       document.getElementById('texte').textContent = 'La première version publique de ShortMaker arrive très bientôt.';
       return;
     }
-    var url = 'https://github.com/' + cfg.depot + '/releases/latest/download/ShortMaker-Setup.exe';
-    document.getElementById('lien').href = url;
-    document.getElementById('texte').textContent = 'Si rien ne se passe, clique sur le bouton ci-dessous.';
-    setTimeout(function () { window.location.href = url; }, 600);
+    // 31/12/2026 : le téléchargement passe toujours par la fenêtre d'explication de la page Téléchargement
+    location.replace('../telechargement.html#avant');
   })();
 </script>
 </body>

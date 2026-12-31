@@ -199,23 +199,57 @@
     });
   })();
 
-  // Après un clic sur « Télécharger pour Windows » : le téléchargement part, et on prévient tout de suite de l'écran bleu
-  // de Windows (SmartScreen), au moment où la personne va ouvrir le fichier.
-  const pageDlAnnonce = /telecharger\//.test(location.pathname) ? '../telechargement.html' : 'telechargement.html';
-  SM.annonceTelechargement = () => {
-    let a = $('#annonce-dl');
-    if (!a) {
-      a = document.createElement('div'); a.id = 'annonce-dl'; a.className = 'annonce-dl'; a.setAttribute('role', 'status');
-      a.innerHTML = '<span class="ok" aria-hidden="true">✓</span><div><b>Téléchargement lancé</b><p>Quand tu ouvriras le fichier, si Windows affiche « Windows a protégé votre ordinateur », clique sur <i>Informations complémentaires</i> puis <i>Exécuter quand même</i>.</p><a href="' + pageDlAnnonce + '#ecran-bleu">Voir en images →</a></div><button type="button" aria-label="Fermer">×</button>';
-      a.querySelector('button').addEventListener('click', () => { a.hidden = true; });
-      document.body.appendChild(a);
+  // Avant de télécharger pour Windows : une fenêtre explique les deux messages qui peuvent s'afficher (navigateur, puis écran bleu de Windows).
+  // Le téléchargement ne part que de son bouton ; elle reste ensuite ouverte pour suivre les étapes.
+  const pageDl2 = /telecharger\//.test(location.pathname) ? '../telechargement.html' : 'telechargement.html';
+  const NAVS = {
+    chrome: ['Chrome', 'Téléchargement suspect bloqué', 'Télécharger le fichier suspect', ['Clique sur la flèche des téléchargements, en haut à droite.', 'Clique sur « ShortMaker-Setup.exe ».', 'Choisis « Télécharger le fichier suspect » ou « Conserver ».']],
+    edge: ['Edge', "n'est pas couramment téléchargé", 'Conserver quand même', ['Clique sur les trois points à côté du fichier.', 'Clique sur « Conserver ».', 'Clique sur « Afficher plus », puis sur « Conserver quand même ».']],
+    autre: ['Autre navigateur', 'Téléchargement bloqué', 'Conserver', ['Ouvre la liste des téléchargements avec Ctrl + J.', 'Clique sur « ShortMaker-Setup.exe ».', 'Choisis « Conserver » ou « Autoriser le téléchargement ».']],
+  };
+  SM.avantTelechargement = (url) => {
+    let d = $('#avant-dl');
+    if (!d) {
+      d = document.createElement('dialog'); d.id = 'avant-dl'; d.className = 'avant-dl'; d.setAttribute('aria-labelledby', 'avant-titre');
+      d.innerHTML = '<div class="av-corps"><button type="button" class="av-x" aria-label="Fermer">×</button><span class="etiquette" data-av="etiquette"></span><h2 id="avant-titre" tabindex="-1"></h2><p data-av="intro"></p>'
+        + '<p class="av-preuve"><span aria-hidden="true">✓</span><span>Le 31 décembre 2026, nous avons fait analyser l\'installateur par Microsoft Defender, l\'antivirus de Windows, à jour : aucune menace trouvée.</span></p>'
+        + '<div class="av-deux"><section><h3>1. Ton navigateur bloque le fichier</h3><div class="av-navs" role="group" aria-label="Ton navigateur"></div><div class="bl-fen" aria-hidden="true"><b>ShortMaker-Setup.exe</b><span></span><i></i></div><ol class="eb-etapes"></ol></section>'
+        + '<section><h3>2. Windows affiche un écran bleu</h3><div class="av-bleu" aria-hidden="true"><b>Windows a protégé votre ordinateur</b><u>Informations complémentaires</u><i>Exécuter quand même</i></div><ol class="eb-etapes"><li><b>1</b><span>Ouvre le fichier téléchargé.</span></li><li><b>2</b><span>Clique sur « Informations complémentaires ».</span></li><li><b>3</b><span>Clique sur « Exécuter quand même ». L\'installation démarre.</span></li></ol></section></div>'
+        + '<p class="petit"><span>Ton antivirus annonce un virus avec un nom, ou Windows 11 refuse sans bouton pour continuer ?</span> <a href="' + pageDl2 + '#bloque">Ne force pas, lis ceci</a></p></div>'
+        + '<div class="av-bas"><button type="button" class="btn btn-fantome" data-av="annuler"></button><a class="btn" data-av="go" download></a></div>';
+      const choisir = (k) => {
+        const [, dit, bouton, etapes] = NAVS[k], f = d.querySelector('.bl-fen');
+        d.querySelectorAll('.av-navs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nav === k)));
+        f.querySelector('span').textContent = dit; f.querySelector('i').textContent = bouton;
+        const ol = d.querySelector('.av-deux ol'); ol.textContent = '';
+        etapes.forEach((t, i) => { const li = document.createElement('li'), n = document.createElement('b'), x = document.createElement('span'); n.textContent = i + 1; x.textContent = t; li.append(n, x); ol.append(li); });
+      };
+      Object.entries(NAVS).forEach(([k, v]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.nav = k; b.textContent = v[0]; b.addEventListener('click', () => choisir(k)); d.querySelector('.av-navs').append(b); });
+      const ua = navigator.userAgent; choisir(/Edg\//.test(ua) ? 'edge' : /Firefox|OPR\/|Safari\/(?!.*Chrome)/.test(ua) && !/Chrome\/(?!.*OPR)/.test(ua) ? 'autre' : 'chrome');
+      d.querySelector('.av-x').addEventListener('click', () => d.close()); d.querySelector('[data-av="annuler"]').addEventListener('click', () => d.close());
+      d.querySelector('.petit a').addEventListener('click', () => d.close());
+      d.querySelector('[data-av="go"]').addEventListener('click', () => setTimeout(() => etat(true), 60));
+      document.body.appendChild(d);
     }
-    a.hidden = false; a.style.animation = 'none'; void a.offsetWidth; a.style.animation = '';
+    const mettre = (k, t) => { d.querySelector('[data-av="' + k + '"]').textContent = t; };
+    const etat = (lance) => {
+      d.classList.toggle('lance', lance);
+      mettre('etiquette', lance ? 'Téléchargement lancé' : 'Avant de télécharger');
+      $('#avant-titre').textContent = lance ? 'Garde cette fenêtre ouverte.' : "Deux messages peuvent s'afficher. C'est normal.";
+      mettre('intro', lance ? "Si un message s'affiche, suis les étapes ci-dessous." : "ShortMaker est gratuit et n'a pas encore de signature payante. Ton navigateur et Windows peuvent donc te demander de confirmer. Voici quoi faire :");
+      mettre('go', lance ? 'Relancer le téléchargement' : "J'ai compris, télécharger"); mettre('annuler', lance ? 'Fermer' : 'Annuler');
+      d.querySelector('.av-corps').scrollTop = 0; $('#avant-titre').focus({ preventScroll: true });
+    };
+    d.querySelector('[data-av="go"]').href = url;
+    if (!d.open) d.showModal();
+    etat(false);
   };
   document.addEventListener('click', (e) => {
-    const l = e.target.closest('a[href]'); if (!l || e.defaultPrevented) return;
-    if (/\.exe(\?|$)/i.test(l.getAttribute('href') || '')) setTimeout(SM.annonceTelechargement, 150);
+    const l = e.target.closest('a[href]'); if (!l || e.defaultPrevented || l.closest('#avant-dl')) return;
+    if (/\.exe(\?|$)/i.test(l.getAttribute('href') || '') && window.HTMLDialogElement) { e.preventDefault(); SM.avantTelechargement(l.href); }
   });
+  // adresse courte shortmaker.de/telecharger : la même fenêtre s'ouvre
+  if (location.hash === '#avant' && (window.SHORTMAKER_SITE || {}).depot && window.HTMLDialogElement) SM.avantTelechargement('https://github.com/' + window.SHORTMAKER_SITE.depot + '/releases/latest/download/ShortMaker-Setup.exe');
 
   // Le logo ShortMaker ramène toujours tout en haut de l'accueil (sur l'accueil même : remontée en douceur, sans recharger)
   const surAccueil = /(^|\/)(index\.html)?$/.test(location.pathname);
